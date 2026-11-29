@@ -1,31 +1,7 @@
 (function(){
-/* ---- phonetic (Avro-style) converter ---- */
-var V={'rri':['ঋ','ৃ'],'oi':['ঐ','ৈ'],'OI':['ঐ','ৈ'],'ou':['ঔ','ৌ'],'OU':['ঔ','ৌ'],'aa':['আ','া'],'ii':['ঈ','ী'],'ee':['ঈ','ী'],'uu':['ঊ','ূ'],'oo':['উ','ু'],'a':['আ','া'],'i':['ই','ি'],'I':['ঈ','ী'],'u':['উ','ু'],'U':['ঊ','ূ'],'e':['এ','ে'],'o':['অ',''],'O':['ও','ো']};
-var C={'kkh':'ক্ষ','GG':'জ্ঞ','ngk':'ঙ্ক','ngg':'ঙ্গ','t``':'ৎ','chh':'ছ','kh':'খ','gh':'ঘ','Ng':'ঙ','ch':'ছ','jh':'ঝ','NG':'ঞ','Th':'ঠ','Dh':'ঢ','th':'থ','dh':'ধ','ph':'ফ','bh':'ভ','sh':'শ','Sh':'ষ','Rh':'ঢ়','k':'ক','g':'গ','c':'চ','j':'জ','T':'ট','D':'ড','N':'ণ','t':'ত','d':'দ','n':'ন','p':'প','f':'ফ','b':'ব','v':'ভ','m':'ম','z':'য','r':'র','l':'ল','S':'শ','s':'স','h':'হ','R':'ড়','Y':'য়','q':'ক','x':'ক্স'};
-var SP={'y':1,'Z':1,'w':1};/* y, Z = য-ফলা after a consonant; w = ব-ফলা (ও when alone) */
-var S={'ng':'ং','^':'ঁ',':':'ঃ','$':'৳'},DG='০১২৩৪৫৬৭৮৯';
-function conv(r){
-  var out='',st=0,i=0;/* st: 0 other, 1 after consonant, 2 after vowel */
-  while(i<r.length){
-    var ch=r.charAt(i),kind='',val=null,len=0,L,s;
-    for(L=3;L>=1;L--){s=r.substr(i,L);if(s.length<L)continue;
-      if(S[s]!=null){kind='s';val=S[s]}else if(V[s]){kind='v';val=V[s]}else if(C[s]){kind='c';val=C[s]}
-      if(kind){len=L;break}}
-    if(!kind&&SP[ch]){
-      if(st===1){out+=(ch==='w'?'্ব':'্য');st=3}
-      else if(ch==='y'){out+=(out===''?'ইয়':'য়');st=1}
-      else{out+=(ch==='w'?'ও':'য');st=2}
-      i++;continue}
-    if(!kind&&ch>='A'&&ch<='Z'){r=r.slice(0,i)+ch.toLowerCase()+r.slice(i+1);continue}/* unused capitals act like small letters (as in Avro) */
-    if(!kind){
-      if(ch==='`'){st=0}else if(ch>='0'&&ch<='9'){out+=DG.charAt(+ch);st=0}else{out+=ch;st=0}
-      i++;continue}
-    if(kind==='s'){out+=val;st=0}
-    else if(kind==='v'){if(s==='a'&&st===2){out+='য়া'}else{out+=(st===1||st===3?val[1]:val[0])}st=2}
-    else{out+=(st===1?'্':'')+val;st=1}
-    i+=len}
-  return out}
-if(typeof module!=='undefined'&&module.exports){module.exports={conv:conv};return}
+/* Phonetic typing uses the Avro Phonetic engine (assets/avro-phonetic.js, MPL 1.1). */
+var AV=(typeof OmicronLab!=='undefined')?OmicronLab.Avro.Phonetic:null,DG='০১২৩৪৫৬৭৮৯';
+function conv(r){return AV?AV.parse(r):r}
 
 /* ---- typing test ---- */
 var $=function(i){return document.getElementById(i)};
@@ -110,14 +86,14 @@ function sync(){
   while(!done&&(m=rest.search(/\s/))>=0){var t=rest.slice(0,m);lock+=rest.slice(0,m+1);rest=rest.slice(m+1);if(t)commit(t)}
   lastVal=ta.value;live()}
 function put(v){ta.value=v;ta.setSelectionRange(v.length,v.length)}
-var BR=/[\s,;?!()"'‘’“”\-–—.:\/]/;
+var BR=/\s/;
 ta.addEventListener('beforeinput',function(e){
   if(mode()!=='phon'||done||e.isComposing)return;
   var t=e.inputType;
   if(t==='insertText'&&e.data){
     e.preventDefault();
     for(var i=0;i<e.data.length;i++){var c=e.data.charAt(i);
-      if(BR.test(c)){base+=conv(raw)+(c==='.'?'।':c);raw=''}else raw+=c}
+      if(BR.test(c)){base+=conv(raw)+c;raw=''}else raw+=c}
     put(base+conv(raw));sync()}
   else if(t==='insertLineBreak'){e.preventDefault();base+=conv(raw)+'\n';raw='';put(base);sync()}
   else if(t==='deleteContentBackward'){
