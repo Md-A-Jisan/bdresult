@@ -1,6 +1,6 @@
 ---
 title: "সরকারি স্কুলে অনলাইন ভর্তি আবেদন ২০২৭: ধাপে ধাপে সম্পূর্ণ গাইড"
-slug: government-school-admission-online-application-2026
+slug: government-school-admission-online-application-2027
 date: 2026-11-29T19:45:35.401Z
 updated: 2026-11-29T19:45:34.748Z
 category: admission
