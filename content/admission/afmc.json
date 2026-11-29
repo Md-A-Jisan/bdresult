@@ -1,0 +1,31 @@
+{
+  "date_status": "confirmed",
+  "season": "২০২৬-২৭",
+  "marks_text": " ১০০ নম্বর, ১ ঘণ্টা ১৫ মিনিট",
+  "apply_end": "2027-01-04",
+  "slug": "afmc",
+  "negative_marking": "-০.২৫ ",
+  "exam_time": "10:00",
+  "published": true,
+  "sections": [
+    {
+      "rules": [
+        {
+          "s": "জীববিজ্ঞান (৩০), রসায়নবিদ্যা (২৫), পদার্থবিদ্যা (১৫), ইংরেজি (১৫), সাধারণ জ্ঞান, পেশাগত প্রবণতা ও মানবিক গুণাবলি মূল্যায়ন (১৫)",
+          "r": "দাগানো বাধ্যতামূলক)"
+        }
+      ],
+      "t": "বিজ্ঞান বিভাগ"
+    }
+  ],
+  "exam_date": "2027-01-15",
+  "circular_url": "https://afmc.edu.bd/upload/FileUpload/1795701753.pdf",
+  "apply_start": "2026-11-29",
+  "apply_fee": "1000",
+  "center_text": "ঢাকা, চট্টগ্রাম, কুমিল্লা, যশোর, বগুড়া, রংপুর, পতেঙ্গা",
+  "second_time": "yes",
+  "official_url": "https://www.afmc.edu.bd/",
+  "university_bn": "আর্মি মেডিকেল",
+  "category": "medical",
+  "apply_url": "https://afmc.teletalk.com.bd/"
+}
