@@ -4,7 +4,7 @@
   "tagline": "বাংলাদেশের শিক্ষা সংক্রান্ত সব তথ্য এক জায়গায়",
   "url": "https://bdresult.me",
   "ads": {
-    "head": "",
+    "head": "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3038198463576761\" crossorigin=\"anonymous\"></script>",
     "header": "",
     "incontent": "",
     "sidebar": "",
