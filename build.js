@@ -16,6 +16,7 @@ fs.rmSync(D,{recursive:true,force:true});
 const read=(dir)=>fs.existsSync(dir)?fs.readdirSync(dir).filter(f=>f.endsWith('.md')).map(f=>{const {data,content}=matter(fs.readFileSync(dir+'/'+f,'utf8'));return {...data,slug:data.slug||f.slice(0,-3),date:new Date(data.date||Date.now()),html:marked.parse(content),text:content}}):[];
 const posts=read('content/posts').filter(p=>!p.draft&&p.date<=new Date()).sort((a,b)=>b.date-a.date);
 const pages=read('content/pages');
+pages.forEach(x=>{x.slug=String(x.slug).replace(/^\/+|\/+$/g,'')});
 const cats=S.categories,cat=s=>cats.find(c=>c.slug===s)||{slug:s,name:s};
 const siteHeader=require('./site-header.js');
 const CSS=['assets/style.css','assets/site-header.css'].map(f=>fs.readFileSync(f,'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s*\n\s*/g,'');
