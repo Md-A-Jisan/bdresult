@@ -9,6 +9,24 @@ description: ২০২৭ সালে সরকারি স্কুলে অ
 image: /uploads/সরকারি-স্কুলে-অনলাইন-ভর্তি-আবেদন-২০২৭-ধাপে-ধাপে-সম.webp
 noindex: false
 draft: false
+faq:
+  - q: আবেদনে ভুল হলে কি সংশোধন করা যাবে?
+    a: না, সাবমিট করা আবেদন সংশোধনের সুযোগ নেই। ভুল ধরা পড়লে ফি জমা দেওয়ার আগেই
+      আবেদনটি মুছে নতুন করে আবেদন করতে হবে।
+  - q: একটি আবেদনে কয়টি স্কুল বাছাই করা যায়?
+    a: সর্বোচ্চ ৫টি আলাদা স্কুল, তবে সবগুলো একই থানার হতে হবে। 1st Choice আপনার
+      সবচেয়ে পছন্দের স্কুল।
+  - q: আবেদনের ছবির মাপ ও সাইজ কত হবে?
+    a: ছবি অবশ্যই ৩০০×৩০০ পিক্সেল মাপের এবং ১০০ কিলোবাইটের নিচে হতে হবে।
+  - q: পিতা-মাতা থাকলে কি অভিভাবকের তথ্য দিতে হবে?
+    a: না। পিতা ও মাতা দুজনেই বর্তমান থাকলে অভিভাবকের তথ্য লাগবে না। তবে একজন না
+      থাকলে অভিভাবকের তথ্য দেওয়া বাধ্যতামূলক।
+  - q: একই স্কুলে কি দুইবার আবেদন করা যায়?
+    a: না। একই স্কুলে একই শ্রেণি, শিফট ও ভার্সনে দ্বিতীয়বার আবেদন করা যায় না।
+  - q: আবেদন ফি কীভাবে জমা দিতে হয়?
+    a: ফর্ম সাবমিটের পর পাওয়া User ID দিয়ে GSA <User ID> লিখে 16222 নম্বরে পাঠান।
+      উত্তরে পাওয়া PIN দিয়ে GSA YES <PIN> পাঠালে ফি জমা সম্পন্ন হয় এবং User
+      ID ও Password আসে।
 ---
 সরকারি স্কুলে ভর্তির অনলাইন আবেদন ২০২৭ কীভাবে করবেন, এই গাইডে ধাপে ধাপে তা দেখানো হয়েছে। মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তরের অনলাইন ফর্মে ব্যক্তিগত তথ্য, ঠিকানা, স্কুল বাছাই, ছবি আপলোড থেকে শুরু করে SMS-এর মাধ্যমে আবেদন ফি জমা দেওয়া পর্যন্ত সবকিছু স্ক্রিনশটসহ সহজ ভাষায় পাবেন। ফর্মের লাল তারকা (*) চিহ্নিত ঘরগুলো বাধ্যতামূলক।
 
@@ -162,89 +180,6 @@ GSA YES <আপনার PIN>
 ### ধাপ ৪: সফল হলে কনফার্মেশন আসবে
 
 দ্বিতীয় এসএমএসে "Congrats!" লেখা একটি বার্তা আসবে, যাতে **GSA User ID** ও **Password** থাকবে। এই দুটো সংরক্ষণ করে রাখুন, পরে আবেদন দেখতে বা ডাউনলোড করতে লাগতে পারে।
-
-### পুরো SMS প্রক্রিয়া অ্যানিমেশনে দেখুন
-
-<div id="gsa-sms" style="display:flex;flex-direction:column;align-items:center;gap:16px;margin:24px auto;max-width:360px">
-<style>
-#gsa-sms,#gsa-sms *{box-sizing:border-box}
-#gsa-sms .g-cap{width:100%;min-height:96px;text-align:center}
-#gsa-sms .g-cap h4{margin:0 0 4px;font-size:1.15rem;font-weight:600;color:#0b8a63}
-#gsa-sms .g-cap p{margin:0;font-size:1rem;line-height:1.5}
-#gsa-sms .g-phone{width:min(340px,100%);height:560px;background:#fff;border:10px solid #1b1f1d;border-radius:40px;display:flex;flex-direction:column;overflow:hidden;color:#1d2321;box-shadow:0 18px 40px rgba(0,0,0,.25)}
-#gsa-sms .g-top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #e3e8e6;background:#f6f8f7}
-#gsa-sms .g-av{width:34px;height:34px;border-radius:50%;background:#f5b82e;display:grid;place-items:center;font-size:.8rem;font-weight:600}
-#gsa-sms .g-top b{font-size:1.05rem}
-#gsa-sms .g-chat{flex:1;overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
-#gsa-sms .g-m{max-width:86%;padding:9px 12px;border-radius:16px;font-size:.84rem;line-height:1.45;font-family:"Segoe UI",Roboto,Arial,sans-serif;word-break:break-word;animation:gpop .28s ease-out}
-#gsa-sms .g-in{align-self:flex-start;background:#eceff0;border-bottom-left-radius:4px}
-#gsa-sms .g-out{align-self:flex-end;background:#cde4ff;border-bottom-right-radius:4px}
-#gsa-sms .g-hl{background:#ffe48a;border-radius:4px;padding:0 3px;animation:gpulse 1.2s ease-in-out 3}
-#gsa-sms .g-dots{align-self:flex-start;background:#eceff0;border-radius:16px;padding:12px 14px;display:flex;gap:5px}
-#gsa-sms .g-dots i{width:7px;height:7px;border-radius:50%;background:#8a9591;animation:gb 1s infinite}
-#gsa-sms .g-dots i:nth-child(2){animation-delay:.15s}
-#gsa-sms .g-dots i:nth-child(3){animation-delay:.3s}
-#gsa-sms .g-bar{display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid #e3e8e6;background:#f6f8f7}
-#gsa-sms .g-inp{flex:1;min-height:38px;border-radius:20px;background:#fff;border:1px solid #d5dcd9;padding:8px 14px;font-size:.84rem;font-family:"Segoe UI",Roboto,Arial,sans-serif;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
-#gsa-sms .g-ph{color:#8a9591}
-#gsa-sms .g-cur{width:1.5px;height:1em;background:#1d2321;margin-left:1px;animation:gbl 1s steps(1) infinite}
-#gsa-sms .g-send{width:38px;height:38px;border-radius:50%;background:#1a73e8;display:grid;place-items:center;transition:transform .15s}
-#gsa-sms .g-send.tap{transform:scale(.82)}
-#gsa-sms .g-send svg{width:18px;height:18px;fill:#fff}
-#gsa-sms .g-steps{display:flex;gap:8px}
-#gsa-sms .g-steps span{width:10px;height:10px;border-radius:50%;background:#9db8ac;opacity:.6;transition:all .3s}
-#gsa-sms .g-steps span.on{background:#0b8a63;opacity:1;transform:scale(1.3)}
-#gsa-sms .g-re{font:inherit;font-size:.95rem;padding:8px 20px;border-radius:20px;border:1.5px solid #0b8a63;background:transparent;color:#0b8a63;cursor:pointer}
-#gsa-sms .g-note{font-size:.8rem;opacity:.75;text-align:center;margin:0}
-@keyframes gpop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes gb{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-@keyframes gbl{50%{opacity:0}}
-@keyframes gpulse{50%{background:#ffc93c}}
-@media (prefers-reduced-motion:reduce){#gsa-sms .g-m,#gsa-sms .g-hl,#gsa-sms .g-dots i{animation:none}}
-</style>
-<div class="g-cap" aria-live="polite"><h4 class="g-ct"></h4><p class="g-cp"></p></div>
-<div class="g-phone" role="img" aria-label="মোবাইলে 16222 নম্বরে GSA এসএমএস পাঠানোর অ্যানিমেশন">
-<div class="g-top"><div class="g-av">16</div><b>16222</b></div>
-<div class="g-chat"></div>
-<div class="g-bar"><div class="g-inp"><span class="g-ph">Text message</span></div><div class="g-send"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></div></div>
-</div>
-<div class="g-steps"><span></span><span></span><span></span><span></span></div>
-<button type="button" class="g-re">আবার দেখুন</button>
-<p class="g-note">এখানে দেখানো নাম, User ID, PIN ও পাসওয়ার্ড নমুনা তথ্য।</p>
-<script>
-(function(){
-var R=document.getElementById("gsa-sms");
-if(!R||R.dataset.on)return;R.dataset.on=1;
-var UID="GVABC12345H",PIN="11234567",BR="20150101012345678",NAME="RAFIQ",PW="K7M2QXPD";
-var caps=[["ধাপ ১: প্রথম এসএমএস","মেসেজ অ্যাপে 16222 নম্বরে GSA লিখে একটি স্পেস দিন, তারপর আপনার User ID লিখে পাঠান।"],["ধাপ ২: ফি ও PIN","উত্তরে আবেদন ফি Tk.100 এবং একটি PIN আসবে। এই PIN টি পরের ধাপে লাগবে।"],["ধাপ ৩: নিশ্চিত করুন","GSA YES লিখে স্পেস দিয়ে PIN বসান, তারপর আবার 16222 নম্বরে পাঠান।"],["ধাপ ৪: সফল","দ্বিতীয় উত্তরে User ID ও Password আসবে। দুটোই সংরক্ষণ করে রাখুন।"]];
-var q=function(s){return R.querySelector(s)};
-var chat=q(".g-chat"),inp=q(".g-inp"),send=q(".g-send"),ct=q(".g-ct"),cp=q(".g-cp"),dots=R.querySelectorAll(".g-steps span");
-var run=0,PH='<span class="g-ph">Text message</span>';
-var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
-function setStep(i){ct.textContent=caps[i][0];cp.textContent=caps[i][1];dots.forEach(function(d,k){d.classList.toggle("on",k===i)})}
-function bubble(c,h){var d=document.createElement("div");d.className="g-m "+c;d.innerHTML=h;chat.appendChild(d)}
-async function typeText(s,my){inp.innerHTML='<span class="g-tx"></span><span class="g-cur"></span>';var tx=inp.querySelector(".g-tx");for(var i=0;i<s.length;i++){if(my!==run)throw 0;tx.textContent+=s[i];await sleep(70)}await sleep(500)}
-async function tapSend(my){send.classList.add("tap");await sleep(180);send.classList.remove("tap");inp.innerHTML=PH;if(my!==run)throw 0}
-async function reply(h,my){var t=document.createElement("div");t.className="g-dots";t.innerHTML="<i></i><i></i><i></i>";chat.appendChild(t);await sleep(1400);t.remove();if(my!==run)throw 0;bubble("g-in",h)}
-async function play(){
-var my=++run;chat.innerHTML="";inp.innerHTML=PH;
-try{
-setStep(0);await sleep(900);
-await typeText("GSA "+UID,my);await tapSend(my);bubble("g-out","GSA "+UID);
-await sleep(500);setStep(1);
-await reply(NAME+", User Id: "+UID+", Birth Regi: "+BR+', PIN: <span class="g-hl">'+PIN+"</span>, application fee Tk.100 for GSA. To confirm, pls type: GSA YES "+PIN+" and send to 16222.",my);
-await sleep(3200);setStep(2);
-await typeText("GSA YES "+PIN,my);await tapSend(my);bubble("g-out","GSA YES "+PIN);
-await sleep(500);setStep(3);
-await reply("Congrats! "+NAME+", Birth Regi: "+BR+', GSA User Id: <span class="g-hl">'+UID+'</span>, Password: <span class="g-hl">'+PW+"</span>.",my);
-await sleep(6000);if(my===run)play()
-}catch(e){}
-}
-q(".g-re").addEventListener("click",play);
-play();
-})();
-</script>
-</div>
 
 ## আবেদনের সময় সাধারণ ভুল ও সতর্কতা
 
