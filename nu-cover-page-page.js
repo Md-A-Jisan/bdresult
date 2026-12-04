@@ -30,8 +30,8 @@ module.exports = ({ w, layout, bc, U, S, ORG }) => {
   const HEAD = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONT}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${FONT}"></noscript><style>${CSS}.nu-top h1{color:var(--g);line-height:1.45;font-size:26px;margin:6px 0 8px}.nu-top .lead{margin:0 0 14px}.nu-seo h2{color:var(--g);border-left:4px solid var(--g2);padding-left:10px;font-size:21px;line-height:1.5;margin:28px 0 8px}@media(max-width:480px){.nu-top h1{font-size:22px}}</style>`;
 
   const body = `<nav class="crumbs nu-top" aria-label="Breadcrumb" style="font-size:13.5px;color:#475569;margin:6px 0"><a href="/">হোম</a> › <span aria-current="page">এনইউ অ্যাসাইনমেন্ট কভার পেজ জেনারেটর</span></nav>
-<div class="nu-top"><h1>এনইউ অ্যাসাইনমেন্ট কভার পেজ জেনারেটর - বাংলা ও ইংরেজি, ফ্রি PDF</h1>
-<p class="lead">জাতীয় বিশ্ববিদ্যালয়ের (এনইউ) অধিভুক্ত কলেজের অ্যাসাইনমেন্টের জন্য কভার পেজ বানান কয়েক মিনিটে। ফর্ম পূরণ করলেই A4 কভার পেজ সাথে সাথে প্রিভিউতে দেখা যাবে; তারপর PDF ডাউনলোড বা প্রিন্ট করুন। কোনো রেজিস্ট্রেশন বা খরচ লাগে না।</p></div>
+<div class="nu-top"><h1>জাতীয় বিশ্ববিদ্যালয় অ্যাসাইনমেন্ট কভার পেজ জেনারেটর - বাংলা ও ইংরেজি, ফ্রি PDF</h1>
+<p class="lead">জাতীয় বিশ্ববিদ্যালয় অ্যাসাইনমেন্টের কভার পেজ ফ্রিতে বানান ও PDF ডাউনলোড করুন।</p>
 ${APP}
 <div class="nu-seo post">
 <h2>কীভাবে কভার পেজ বানাবেন</h2>
