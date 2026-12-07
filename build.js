@@ -48,6 +48,9 @@ w('404.html',layout({title:'পেজ পাওয়া যায়নি',des
 // sitemap, robots, rss, search
 const skip=['uploads','admin','assets'];
 const tools=fs.existsSync('static')?fs.readdirSync('static',{withFileTypes:true}).flatMap(d=>d.isDirectory()?(!skip.includes(d.name)&&fs.existsSync(`static/${d.name}/index.html`)?[`/${d.name}/`]:[]):(d.name.endsWith('.html')&&!['404.html','index.html'].includes(d.name)?[`/${d.name.slice(0,-5)}`]:[])):[];
+// nested static pages (e.g. /nu-result/honours-1st-year/) also get the sitemap entry and shared header
+const sub=(dir)=>fs.readdirSync('static/'+dir,{withFileTypes:true}).filter(d=>d.isDirectory()).flatMap(d=>{const r=dir+'/'+d.name;return [...(fs.existsSync(`static/${r}/index.html`)?[`/${r}/`]:[]),...sub(r)]});
+tools.slice().filter(u=>u.endsWith('/')).forEach(u=>tools.push(...sub(u.slice(1,-1))));
 const idx=posts.filter(p=>!p.noindex);
 const urls=['/','/institutions/','/institutions/schools/','/institutions/colleges/','/institutions/madrasas/','/institutions/technical/','/institutions/universities/',...cats.filter(c=>posts.some(p=>p.category===c.slug)).map(c=>`/category/${c.slug}/`),...tools,'/ssc-gpa-calculator/','/bangla-typing-test/','/nu-assignment-cover-page/',...pages.filter(x=>!x.noindex).map(x=>`/${x.slug}/`),...idx.map(p=>`/${p.slug}/`)];
 const lm=d=>new Date(d).toISOString().slice(0,10),mod=p=>+new Date(p.updated||p.date),newest=l=>l.length?lm(Math.max(...l.map(mod))):'';
