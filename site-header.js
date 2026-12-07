@@ -13,6 +13,7 @@ function navItems(cats) {
     ['ভর্তি ক্যালেন্ডার', '/admission-calendar/'],
     ['বোর্ড রেজাল্ট', '/board-result/'],
     ['EMIS টুল', '/emis/'],
+    ['NU রেজাল্ট', '/nu-result/'],
     ...(cats || []).map((c) => [c.name, '/category/' + c.slug + '/']),
     ['SSC GPA ক্যালকুলেটর', '/ssc-gpa-calculator/'],
     ['বাংলা টাইপিং টেস্ট', '/bangla-typing-test/'],
