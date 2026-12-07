@@ -11,11 +11,12 @@ function navItems(cats) {
     ['হোম', '/'],
     ['শিক্ষাপ্রতিষ্ঠান', '/institutions/'],
     ['ভর্তি ক্যালেন্ডার', '/admission-calendar/'],
-    ...(cats || []).map((c) => [c.name, '/category/' + c.slug + '/']),
     ['বোর্ড রেজাল্ট', '/board-result/'],
-    ['SSC GPA ক্যালকুলেটর', '/ssc-gpa-calculator/'],
     ['EMIS টুল', '/emis/'],
+    ...(cats || []).map((c) => [c.name, '/category/' + c.slug + '/']),
+    ['SSC GPA ক্যালকুলেটর', '/ssc-gpa-calculator/'],
     ['বাংলা টাইপিং টেস্ট', '/bangla-typing-test/'],
+    ['NU কভার পেজ ', '/nu-assignment-cover-page/'],
   ];
 }
 
