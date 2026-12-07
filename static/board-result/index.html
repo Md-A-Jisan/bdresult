@@ -275,7 +275,7 @@ table.gen th{text-transform:capitalize;font-size:14px;color:#33453d}
 const $=id=>document.getElementById(id);
 let stage='start',sid=null;
 
-for(let y=2027;y>=1996;y--)$('year').add(new Option(y,y,false,y===2026));
+for(let y=2027;y>=1996;y--)$('year').add(new Option(y,y,false,y===2027));
 
 function say(t,c='inf'){$('status').innerHTML=t?`<div class="msg ${c}">${t}</div>`:''}
 function busy(b){$('submit').disabled=$('refresh').disabled=b;$('submit').textContent=b?'Please wait…':'🔍 Search Result'}
