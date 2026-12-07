@@ -140,12 +140,12 @@ $("f").onsubmit=async(ev)=>{
   const d=await r.json();out.textContent="";
   const box=el("div","res");
   if(d.error){box.appendChild(el("p","err",d.error==="Invalid input"?"Roll, Registration বা Year সঠিক নয়। আবার চেক করুন।":"এই মুহূর্তে রেজাল্ট আনা যায়নি, কিছুক্ষণ পর আবার চেষ্টা করুন।"));out.appendChild(box);return}
+  if(d.notFound){box.appendChild(el("p","err","এই তথ্যে কোনো ফলাফল পাওয়া যায়নি। Exam type, Exam Roll, Registration নম্বর ও Exam Year অ্যাডমিট কার্ডের সাথে মিলিয়ে আবার চেষ্টা করুন।"));out.appendChild(box);return}
   box.appendChild(el("h2",null,"Result"));
-  if(d.text)box.appendChild(el("p",null,d.text));
   d.tables.forEach(t=>{const w=el("div","tw"),tb=el("table");
    t.forEach(row=>{const tr=el("tr");row.forEach(c=>tr.appendChild(el("td",null,c)));tb.appendChild(tr)});
    w.appendChild(tb);box.appendChild(w)});
-  if(!d.tables.length&&!d.text)box.appendChild(el("p",null,"কোনো ফলাফল পাওয়া যায়নি। Roll, Registration ও Year মিলিয়ে দেখুন।"));
+  if(!d.tables.length)box.appendChild(el("p",null,"কোনো ফলাফল পাওয়া যায়নি। Roll, Registration ও Year মিলিয়ে দেখুন।"));
   else{const p=el("button","print","🖨 Print / Save PDF");p.type="button";p.onclick=()=>window.print();box.appendChild(p)}
   out.appendChild(box);box.scrollIntoView({behavior:"smooth",block:"start"});
  }catch(e){out.textContent="Network error, আবার চেষ্টা করুন।"}finally{$("go").disabled=false}
