@@ -2,7 +2,7 @@
 title: "চবি ভর্তি সার্কুলার ২০২৬-২৭: আবেদন, ফি ও পরীক্ষার তারিখ ( PDF )"
 slug: cu-admission-circular
 date: 2026-12-09T04:06:36.855Z
-updated: 2026-12-09T04:06:37.657Z
+updated: 2026-12-09T12:19:31.039Z
 category: admission
 description: চট্টগ্রাম বিশ্ববিদ্যালয়ের (চবি) ২০২৬-২৭ ভর্তি সার্কুলার প্রকাশিত।
   আবেদনের সময়, ফি, ইউনিটভিত্তিক পরীক্ষার তারিখ, কেন্দ্র ও সেকেন্ড টাইম এক নজরে।
@@ -221,6 +221,8 @@ draft: false
 
 <p>আবেদন শুরুর আগেই কাগজপত্র গুছিয়ে রাখুন। আর আবেদন কেবল অফিসিয়াল লিংক থেকেই করুন।</p>
 <p><a class="cu-btn" href="https://admission.cu.ac.bd" target="_blank" rel="noopener">আবেদন করুন: admission.cu.ac.bd</a></p>
+
+<p><a class="cu-btn" href="https://admission.cu.ac.bd/prospectus" target="_blank" rel="noopener"> 📥 Download PDF</a></p>
 
 </div>
 
