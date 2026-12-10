@@ -20,6 +20,13 @@ module.exports = function ({ w, layout, esc, posts, activeCats, cat, U, S, ORG, 
   const TREND = [['বোর্ড রেজাল্ট', '/board-result/'], ['ভর্তি ক্যালেন্ডার', '/admission-calendar/'], ['NU রেজাল্ট', '/nu-result/'], ['SSC GPA', '/ssc-gpa-calculator/'], ['শিক্ষাপ্রতিষ্ঠান', '/institutions/']];
   const upcoming = (ADM && ADM.upcoming) || [];
   const latest = posts.slice(0, 12);
+  // Filter tabs need posts of every category, not only the newest 12:
+  // add up to 6 posts per category that are not in the newest 12 (hidden under "সব").
+  const extra = [];
+  activeCats.forEach((c) => {
+    const inLatest = latest.filter((p) => p.category === c.slug).length;
+    posts.filter((p) => p.category === c.slug && !latest.includes(p)).slice(0, Math.max(0, 6 - inLatest)).forEach((p) => extra.push(p));
+  });
   const bnNum = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
 
   const CSS = `<style>
@@ -64,13 +71,13 @@ module.exports = function ({ w, layout, esc, posts, activeCats, cat, U, S, ORG, 
   const tabs = activeCats.length > 1
     ? `<div class="hm-tabs" role="toolbar" aria-label="ক্যাটাগরি ফিল্টার"><button type="button" data-f="" aria-pressed="true">সব</button>${activeCats.map((c) => `<button type="button" data-f="${esc(c.slug)}" aria-pressed="false">${esc(c.name)}</button>`).join('')}</div>`
     : '';
-  const cardHtml = (p, i) => `<article class="card" data-cat="${esc(p.category)}">${p.image ? `<a href="/${p.slug}/"><img src="${esc(p.image)}" alt="${esc(p.image_alt || p.title)}" ${i === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'} width="400" height="225"></a>` : ''}<div><a class="tag" href="/category/${p.category}/">${esc(cat(p.category).name)}</a><h3><a href="/${p.slug}/">${esc(p.title)}</a></h3><time datetime="${p.date.toISOString()}">${fmt(p.date)}</time></div></article>`;
+  const cardHtml = (p, i, isExtra) => `<article class="card" data-cat="${esc(p.category)}"${p.lang === 'en' ? ' lang="en"' : ''}${isExtra ? ' data-extra="1" hidden' : ''}>${p.image ? `<a href="/${p.slug}/"><img src="${esc(p.image)}" alt="${esc(p.image_alt || p.title)}" ${i === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'} width="400" height="225"></a>` : ''}<div><a class="tag" href="/category/${p.category}/">${esc(cat(p.category).name)}</a><h3><a href="/${p.slug}/">${esc(p.title)}</a></h3><time datetime="${p.date.toISOString()}">${fmt(p.date)}</time></div></article>`;
 
   const body = `${CSS}<div class="hm">
 <section class="hm-hero">
   <span class="pill">শিক্ষা তথ্য, রেজাল্ট ও টুলস</span>
   <h1>বাংলাদেশের শিক্ষার্থীদের রেজাল্ট, ভর্তি ও শিক্ষা তথ্যের নির্ভরযোগ্য ঠিকানা</h1>
-  <p>SSC, HSC ও জাতীয় বিশ্ববিদ্যালয়ের রেজাল্ট চেকার, বিশ্ববিদ্যালয় ভর্তি পরীক্ষার ক্যালেন্ডার, GPA ক্যালকুলেটর এবং যাচাইকৃত শিক্ষাপ্রতিষ্ঠান ডিরেক্টরি — অফিসিয়াল সূত্র মিলিয়ে, সহজ বাংলায়।</p>
+  <p>SSC, HSC ও জাতীয় বিশ্ববিদ্যালয়ের রেজাল্ট চেকার, বিশ্ববিদ্যালয় ভর্তি পরীক্ষার ক্যালেন্ডার, GPA ক্যালকুলেটর এবং যাচাইকৃত শিক্ষাপ্রতিষ্ঠান ডিরেক্টরি — অফিসিয়াল সূত্র মিলিয়ে, বাংলা ও ইংরেজি দুই ভাষায়।</p>
   <div class="hm-trend"><span>ট্রেন্ডিং:</span>${TREND.map((t) => `<a href="${t[1]}">${esc(t[0])}</a>`).join('')}</div>
 </section>
 
@@ -80,7 +87,7 @@ module.exports = function ({ w, layout, esc, posts, activeCats, cat, U, S, ORG, 
   ${upcoming.length ? `<div class="hm-box"><h3>আসন্ন ভর্তি পরীক্ষা</h3><ul class="hm-tick">${upcoming.slice(0, 5).map((e) => `<li><time>${esc(e.d)}</time><a href="${e.u}">${esc(e.n)}</a></li>`).join('')}</ul><p style="margin:8px 0 0;font-size:14px"><a href="/admission-calendar/">পূর্ণ ক্যালেন্ডার →</a></p></div>` : ''}
 </div>
 
-${latest.length ? `<section class="hm-sec"><div class="hm-head"><div><h2>সর্বশেষ আপডেট ও গাইড</h2><p class="sub">ভর্তি, রেজাল্ট, বৃত্তি ও পড়াশোনার সর্বশেষ লেখা — bdresult.me সম্পাদকীয় ডেস্ক</p></div></div>${tabs}<div class="cards" id="hm-list">${latest.map(cardHtml).join('')}</div></section>` : ''}
+${latest.length ? `<section class="hm-sec"><div class="hm-head"><div><h2>সর্বশেষ আপডেট ও গাইড</h2><p class="sub">ভর্তি, রেজাল্ট, বৃত্তি ও পড়াশোনার সর্বশেষ লেখা — bdresult.me সম্পাদকীয় ডেস্ক</p></div></div>${tabs}<div class="cards" id="hm-list">${latest.map((p, i) => cardHtml(p, i, false)).join('')}${extra.map((p) => cardHtml(p, 9, true)).join('')}</div><p id="hm-more" style="margin:12px 0 0;font-weight:600"></p></section>` : ''}
 
 <section class="hm-sec"><div class="hm-head"><div><h2>শিক্ষা টুলস ও রিসোর্স</h2><p class="sub">রেজাল্ট চেকার, ক্যালকুলেটর ও ডিরেক্টরি — সব বিনামূল্যে</p></div></div>
 <div class="hm-tools">${TOOLS.map((t) => `<a href="${t[1]}"><strong>${esc(t[0])}</strong><span>${esc(t[2])}</span></a>`).join('')}</div></section>
@@ -97,7 +104,7 @@ ${activeCats.length ? `<section class="hm-sec"><div class="hm-head"><div><h2>ব
 
 <section class="hm-sec"><h2>জনপ্রিয় সার্চ</h2><div class="hm-tags">${[['SSC রেজাল্ট', '/ssc-result/'], ['HSC রেজাল্ট', '/hsc-result/'], ['দাখিল রেজাল্ট', '/dakhil-result/'], ['আলিম রেজাল্ট', '/alim-result/'], ['NU অনার্স রেজাল্ট', '/nu-result/'], ['ঢাবি ভর্তি পরীক্ষা', '/admission-calendar/'], ['GPA ক্যালকুলেটর', '/ssc-gpa-calculator/'], ...activeCats.map((c) => [c.name, `/category/${c.slug}/`])].map((t) => `<a href="${t[1]}">${esc(t[0])}</a>`).join('')}</div></section>
 </div>
-<script>(function(){var b=document.querySelectorAll('.hm-tabs button'),l=document.querySelectorAll('#hm-list .card');b.forEach(function(x){x.addEventListener('click',function(){var f=x.getAttribute('data-f');b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});l.forEach(function(c){c.style.display=!f||c.getAttribute('data-cat')===f?'':'none'})})})})()</script>`;
+<script>(function(){var b=document.querySelectorAll('.hm-tabs button'),l=document.querySelectorAll('#hm-list .card');b.forEach(function(x){x.addEventListener('click',function(){var f=x.getAttribute('data-f');b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});l.forEach(function(c){var ok=f?c.getAttribute('data-cat')===f:!c.hasAttribute('data-extra');c.hidden=!ok;c.style.display=ok?'':'none'});var m=document.getElementById('hm-more');if(m)m.innerHTML=f?'<a href="/category/'+f+'/">'+x.textContent+' বিভাগের সব লেখা দেখুন →</a>':''})})})()</script>`;
 
   w('index.html', layout({
     title: `${S.name}.me — SSC, HSC, NU রেজাল্ট, ভর্তি ও শিক্ষা তথ্য`,
