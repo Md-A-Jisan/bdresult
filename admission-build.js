@@ -42,6 +42,12 @@ module.exports = function ({ esc, w, layout, side, bc, U, S, clip = (t, n = 160)
   const full = (e) => e.university_bn + (e.unit ? ` ${e.unit} ইউনিট` : '');
   const url = (e) => `/admission-calendar/${e.slug}/`;
   const has = (e) => !isNaN(e.ms);
+  // A detail page is "thin" when it has only a date/application line and none of: marks, centre,
+  // negative marking, notes or a subject-wise breakdown. Thin pages stay live for visitors but are
+  // noindex and left out of the sitemap. `noindex: true` in the JSON (Decap: "Noindex") forces it.
+  const richness = (e) => ['marks_text', 'center_text', 'negative_marking', 'notes_bn'].filter((k) => T(e[k])).length
+    + ((e.sections || []).some((x) => x && (x.t || (x.rules || []).length)) ? 1 : 0);
+  const isThin = (e) => e.noindex === true || richness(e) < 2;
   const today = new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10);
   const astat = (e) => (e.apply_end && e.apply_end < today ? 3 : e.apply_start && e.apply_start > today ? 2 : 1);
   const second = (e) => (e.second_time === 'yes' ? 'আছে' : e.second_time === 'no' ? 'নেই' : '');
@@ -146,7 +152,7 @@ module.exports = function ({ esc, w, layout, side, bc, U, S, clip = (t, n = 160)
   </section>
   <section class="adm-panel" data-panel="apply" role="tabpanel">
   ${ongoing.length ? `<div class="adm-card"><h2 class="ch">এখন আবেদন চলছে</h2><div class="pad"><div class="chips">${ongoing.map((e) => `<a href="${url(e)}" data-ce="${esc(e.apply_end || '')}">${esc(nm(e))} · শেষ ${e.apply_end ? dS(e.apply_end) : '—'}</a>`).join('')}</div></div></div>` : ''}
-  <div class="adm-card"><h2 class="ch">আবেদনের সময়সীমা ও ফি</h2><table class="at"><colgroup><col style="width:38%"><col style="width:34%"><col style="width:28%"></colgroup><thead><tr><th scope="col">বিশ্ববিদ্যালয় / ইউনিট</th><th scope="col">আবেদনের সময়</th><th scope="col">অবস্থা</th></tr></thead><tbody>${apRows || '<tr><td colspan="3">আবেদনের তথ্য শীঘ্রই যোগ হবে।</td></tr>'}</tbody></table></div>
+  ${apRows ? `<div class="adm-card"><h2 class="ch">আবেদনের সময়সীমা ও ফি</h2><table class="at"><colgroup><col style="width:38%"><col style="width:34%"><col style="width:28%"></colgroup><thead><tr><th scope="col">বিশ্ববিদ্যালয় / ইউনিট</th><th scope="col">আবেদনের সময়</th><th scope="col">অবস্থা</th></tr></thead><tbody>${apRows}</tbody></table></div>` : ''}
   </section>
   <section class="adm-panel" data-panel="cal" role="tabpanel">
   <div class="adm-card"><h2 class="ch">ভর্তি পরীক্ষার ক্যালেন্ডার (মাসভিত্তিক)</h2>${monthGrid(upcoming) || '<p class="nt">কোনো আসন্ন পরীক্ষা নেই।</p>'}<div class="acts noprint"><button type="button" class="adm-btn pri" id="adm-pdf-btn">PDF ডাউনলোড (A4)</button><a class="adm-btn" href="/admission-calendar/calendar.ics" rel="nofollow">রিমাইন্ডার (.ics)</a></div></div>
@@ -198,7 +204,7 @@ module.exports = function ({ esc, w, layout, side, bc, U, S, clip = (t, n = 160)
       { '@context': 'https://schema.org', '@type': 'WebPage', name: `${full(e)} ভর্তি পরীক্ষা ${es}`, description: clip(d, 300), url: U + url(e), inLanguage: 'bn-BD', dateModified: e.lastmod, isPartOf: { '@type': 'WebSite', name: S.name, url: U } }];
     if (has(e) && e.date_status === 'confirmed') schema.push({ '@context': 'https://schema.org', '@type': 'Event', name: `${full(e)} ভর্তি পরীক্ষা ${es}`, description: d, startDate: `${e.exam_at}:00+06:00`, endDate: `${new Date(e.ms + 9 * 3600e3).toISOString().slice(0, 19)}+06:00`, inLanguage: 'bn-BD', ...(OG ? { image: [absU(OG)] } : {}), eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: T(e.center_text) || e.university_bn, address: { '@type': 'PostalAddress', addressCountry: 'BD' } }, organizer: { '@type': 'Organization', name: e.university_bn, ...(T(e.official_url) ? { url: e.official_url } : {}) }, url: U + url(e) });
     if (f.length) schema.push(faqLd(f));
-    w(`admission-calendar/${e.slug}/index.html`, layout({ title: T(e.seo_title) || `${full(e)} ভর্তি পরীক্ষা ${es}: তারিখ, আবেদন ও মানবণ্টন | ${S.name}`, desc: d, p: url(e), body, schema }));
+    w(`admission-calendar/${e.slug}/index.html`, layout({ title: T(e.seo_title) || `${full(e)} ভর্তি পরীক্ষা ${es}: তারিখ, আবেদন ও মানবণ্টন | ${S.name}`, desc: d, p: url(e), body, schema, noindex: isThin(e) }));
   });
 
   // ---------------- .ics ----------------
@@ -215,5 +221,10 @@ module.exports = function ({ esc, w, layout, side, bc, U, S, clip = (t, n = 160)
   w('admission-calendar/calendar.ics', o.join('\r\n'));
 
   console.log('Admission calendar:', list.length, 'exams');
-  return { urls: [{ u: '/admission-calendar/', lm: pageLast }, ...list.map((e) => ({ u: url(e), lm: e.lastmod }))] };
+  const thin = list.filter(isThin);
+  if (thin.length) console.log('Admission calendar: noindex (thin) ->', thin.map((e) => e.slug).join(', '));
+  return {
+    urls: [{ u: '/admission-calendar/', lm: pageLast }, ...list.filter((e) => !isThin(e)).map((e) => ({ u: url(e), lm: e.lastmod }))],
+    upcoming: list.filter((e) => has(e) && e.ms > Date.now()).slice(0, 8).map((e) => ({ n: full(e), u: url(e), d: `${ymdBn(e.exam_at.slice(0, 10))}, ${timeBn(e.exam_at)}` }))
+  };
 };

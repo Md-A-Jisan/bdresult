@@ -1,16 +1,14 @@
 ---
-title: Class 8 Book 2027 PDF | অষ্টম শ্রেণি বই ২০২৭ (সব বই ডাউনলোড)
+title: Class 8 Book PDF | অষ্টম শ্রেণির সব বই (২০২৬ সংস্করণ, ২০২৭-এর আপডেটসহ)
 slug: class-8-book-pdf
 date: 2026-12-05T06:20:58.204Z
-updated: 2026-12-05T06:20:57.604Z
+updated: 2026-12-10T08:00:00.000Z
 category: books
-description: "Class 8 Book 2027 PDF: অষ্টম শ্রেণির গণিত, বিজ্ঞান, বাংলা, ইংরেজি,
-  ICT, বাংলাদেশ ও বিশ্বপরিচয়সহ সব NCTB বই ২০২৭ PDF ডাউনলোড লিংক — বাংলা ও
-  ইংরেজি ভার্সন এক পেজে।"
+description: "অষ্টম শ্রেণির NCTB বইয়ের তালিকা ও যাচাইকৃত PDF লিংক (২০২৬ শিক্ষাবর্ষের সংস্করণ) — গণিত, বিজ্ঞান, বাংলা, ইংরেজি, ICT ও বিজিএস; ২০২৭ সালের বইয়ে কী বদলাচ্ছে এবং কবে পাওয়া যাবে।"
 image: /uploads/class-8-book-pdf-banner.webp
 noindex: false
 tags:
-  - class 8 book 2027 pdf
+  - class 8 book pdf
   - অষ্টম শ্রেণির বই ২০২৭
   - ৮ম শ্রেণির বই pdf
   - nctb class 8 book 2027
@@ -58,16 +56,21 @@ draft: false
 
 <article class="b8-article">
 
-<p><strong>Class 8 Book 2027 PDF</strong> খুঁজছো? এই পোস্টে <strong>অষ্টম শ্রেণির সব বই ২০২৭</strong> — গণিত, বিজ্ঞান, বাংলা, ইংরেজি, তথ্য ও যোগাযোগ প্রযুক্তি, বাংলাদেশ ও বিশ্বপরিচয়, ধর্ম এবং ঐচ্ছিক বিষয়ের প্রতিটি বইয়ের আলাদা PDF ডাউনলোড লিংক এক জায়গায় দেওয়া হয়েছে। বাংলা ভার্সন ও English Version — দুটোরই লিংক পাবে। তুমি যদি শুধু <em>class 8 math book pdf</em> বা <em>class 8 science book pdf</em> খুঁজে এখানে এসে থাকো, নিচের সূচি থেকে সরাসরি সেই বইয়ে চলে যাও।</p>
+<p><strong>Class 8 Book PDF</strong> খুঁজছো? এই পোস্টে অষ্টম শ্রেণির সব NCTB বইয়ের তালিকা আছে — গণিত, বিজ্ঞান, বাংলা, ইংরেজি, তথ্য ও যোগাযোগ প্রযুক্তি, বাংলাদেশ ও বিশ্বপরিচয়, ধর্ম এবং ঐচ্ছিক বিষয়। যেসব বইয়ের সরাসরি PDF লিংক আমরা যাচাই করেছি, সেগুলোর পাশে ডাউনলোড বাটন আছে। সঙ্গে ২০২৭ সালের বইয়ে কী পরিবর্তন আসছে, সেটাও লেখা আছে। শুধু <em>class 8 math book pdf</em> বা <em>class 8 science book pdf</em> খুঁজে এলে নিচের সূচি থেকে সরাসরি সেই বইয়ে চলে যাও।</p>
 
 <div class="b8-note">
-<strong>গুরুত্বপূর্ণ:</strong> NCTB প্রতি বছর নতুন শিক্ষাবর্ষ শুরুর ঠিক আগে বইয়ের অনলাইন সংস্করণ প্রকাশ করে — ২০২৬ সালের বই প্রকাশ হয়েছিল ২০২৫ সালের ২৮ ডিসেম্বর। ২০২৭ সালের PDF NCTB প্রকাশ করার সঙ্গে সঙ্গে এই পেজের প্রতিটি লিংক আপডেট করা হবে।
+<strong>কোন বছরের বই?</strong> এই পেজের সব ডাউনলোড লিংক <strong>২০২৬ শিক্ষাবর্ষের</strong> বইয়ের। ২০২৭ শিক্ষাবর্ষের অনলাইন সংস্করণ NCTB এখনো প্রকাশ করেনি; প্রকাশ হলেই লিংক বদলে এখানে জানানো হবে।<br>
+<strong>গুরুত্বপূর্ণ:</strong> NCTB প্রতি বছর নতুন শিক্ষাবর্ষ শুরুর ঠিক আগে বইয়ের অনলাইন সংস্করণ প্রকাশ করে — ২০২৬ সালের বই প্রকাশ হয়েছিল ২০২৫ সালের ২৮ ডিসেম্বর। ২০২৭ সালের PDF NCTB প্রকাশ করার সঙ্গে সঙ্গে এই পেজের লিংক আপডেট করা হবে।
+</div>
+
+<div class="b8-info">
+<strong>ডাউনলোড বাটন সম্পর্কে:</strong> ডাউনলোড বাটন শুধু সেই বইগুলোর পাশে দেওয়া হয়েছে, যেগুলোর সরাসরি PDF লিংক আমরা খুলে যাচাই করেছি। বাকি বই NCTB-র অফিসিয়াল ওয়েবসাইট থেকে কীভাবে নামাবেন, তা <a href="#how-to-download-nctb-class-8-book">নিচের ধাপে</a> দেওয়া আছে।
 </div>
 
 <nav class="b8-toc" aria-label="সূচিপত্র">
 <strong>📑 এই পোস্টে যা আছে</strong>
 <ol>
-<li><a href="#class-8-book-list-2027">অষ্টম শ্রেণির বইয়ের তালিকা ২০২৭</a></li>
+<li><a href="#class-8-book-list-2027">অষ্টম শ্রেণির বইয়ের তালিকা</a></li>
 <li><a href="#class-8-bangla-book-pdf">বাংলা বই PDF (সাহিত্য-কণিকা, আনন্দপাঠ, ব্যাকরণ)</a></li>
 <li><a href="#class-8-english-book-pdf">English Book PDF (English For Today, Grammar)</a></li>
 <li><a href="#class-8-math-book-pdf">Class 8 Math Book PDF</a></li>
@@ -83,7 +86,7 @@ draft: false
 </nav>
 
 <!-- ===================== বইয়ের তালিকা ===================== -->
-<h2 id="class-8-book-list-2027">অষ্টম শ্রেণির বইয়ের তালিকা ২০২৭</h2>
+<h2 id="class-8-book-list-2027">অষ্টম শ্রেণির বইয়ের তালিকা</h2>
 <p>NCTB-র তালিকায় অষ্টম শ্রেণির (সাধারণ ধারা) মোট <strong>২২টি বই</strong> আছে। তবে একজন শিক্ষার্থীকে সবগুলো পড়তে হয় না — ৯টি আবশ্যিক বই, নিজের ধর্মের ১টি বই এবং স্কুল-নির্ধারিত ১টি ঐচ্ছিক বিষয় মিলিয়ে সাধারণত <strong>১১টি বই</strong> পড়তে হয়।</p>
 
 <div class="b8-table-wrap">
@@ -118,270 +121,148 @@ draft: false
 
 
 <!-- ===================== বাংলা ===================== -->
-<h2 id="class-8-bangla-book-pdf">অষ্টম শ্রেণির বাংলা বই PDF ২০২৭</h2>
+<h2 id="class-8-bangla-book-pdf">অষ্টম শ্রেণির বাংলা বই PDF</h2>
 <p>অষ্টম শ্রেণিতে বাংলা বিষয়ে তিনটি বই: বাংলা ১ম পত্রের জন্য <strong>সাহিত্য-কণিকা</strong> ও সহপাঠ <strong>আনন্দপাঠ</strong>, আর ২য় পত্রের জন্য <strong>বাংলা ব্যাকরণ ও নির্মিতি</strong>। অনেকে আনন্দপাঠ বাদ দিয়ে ফেলে — কিন্তু পরীক্ষায় এটি থেকেও প্রশ্ন আসে।</p>
 
 <div class="b8-book" id="sahitto-konika">
 <h3>সাহিত্য-কণিকা PDF – Class 8 Bangla 1st Paper Book</h3>
-<div class="b8-sub">class 8 bangla book pdf · sahitto konika pdf 2027</div>
 <p>গদ্য ও কবিতার সংকলন; বাংলা ১ম পত্রের মূল পাঠ্যবই। বাংলা ভার্সন ও English Version — দুটোর জন্যই NCTB আলাদা PDF দিয়েছে।</p>
 <div class="b8-btns">
-<!-- সাহিত্য-কণিকা PDF লিংক -->
-<a class="b8-btn" href="https://drive.google.com/file/d/1CRDDFTH32XZoy78SrFQ3m8wUujbLeuFY/view" target="_blank" rel="noopener">📥 সাহিত্য-কণিকা (বাংলা ভার্সন)</a>
-<!-- সাহিত্য-কণিকা English Version PDF লিংক -->
-<a class="b8-btn en" href="https://drive.google.com/file/d/1CRDDFTH32XZoy78SrFQ3m8wUujbLeuFY/view" target="_blank" rel="noopener">📥 সাহিত্য-কণিকা (English Version)</a>
+<a class="b8-btn" href="https://drive.google.com/file/d/1CRDDFTH32XZoy78SrFQ3m8wUujbLeuFY/view" target="_blank" rel="noopener">📥 সাহিত্য-কণিকা PDF</a>
 </div>
+<p class="b8-sub">বাংলা ভার্সন ও English Version — দুই ভার্সনের শিক্ষার্থীরাই এই একই বাংলা বই পড়ে, তাই লিংক একটি।</p>
 </div>
 
 <div class="b8-book" id="anondopath">
 <h3>আনন্দপাঠ PDF – Class 8 Anondopath Book</h3>
-<div class="b8-sub">class 8 anondopath pdf · আনন্দপাঠ অষ্টম শ্রেণি ২০২৭</div>
 <p>গল্প ও উপন্যাসের অংশ নিয়ে সহপাঠ বই। পড়ে মজা লাগে, আবার সৃজনশীল প্রশ্নের জন্যও কাজে লাগে।</p>
 <div class="b8-btns">
-<!-- আনন্দপাঠ PDF লিংক -->
-<a class="b8-btn" href="https://drive.google.com/file/d/1g77qC2lEOdnFqMYxM8DpyYzhS3m0wgLK/view" target="_blank" rel="noopener">📥 আনন্দপাঠ (বাংলা ভার্সন)</a>
-<!-- আনন্দপাঠ English Version PDF লিংক -->
-<a class="b8-btn en" href="https://drive.google.com/file/d/1g77qC2lEOdnFqMYxM8DpyYzhS3m0wgLK/view" target="_blank" rel="noopener">📥 আনন্দপাঠ (English Version)</a>
+<a class="b8-btn" href="https://drive.google.com/file/d/1g77qC2lEOdnFqMYxM8DpyYzhS3m0wgLK/view" target="_blank" rel="noopener">📥 আনন্দপাঠ PDF</a>
 </div>
+<p class="b8-sub">বাংলা ভার্সন ও English Version — দুই ভার্সনের শিক্ষার্থীরাই এই একই বাংলা বই পড়ে, তাই লিংক একটি।</p>
 </div>
 
 <div class="b8-book" id="bangla-byakoron">
 <h3>বাংলা ব্যাকরণ ও নির্মিতি PDF – Class 8 Bangla 2nd Paper</h3>
-<div class="b8-sub">class 8 bangla grammar book pdf · bangla 2nd paper class 8 pdf</div>
 <p>ব্যাকরণ, রচনা, পত্র ও অনুচ্ছেদ লেখার নিয়ম — বাংলা ২য় পত্রের পুরো সিলেবাস এই বইয়ে।</p>
 <div class="b8-btns">
-<!-- বাংলা ব্যাকরণ ও নির্মিতি PDF লিংক -->
-<a class="b8-btn" href="https://drive.google.com/file/d/1O0aS5cJsRDqc47nIWY2uVLqldAEZGtk-/view" target="_blank" rel="noopener">📥 বাংলা ব্যাকরণ (বাংলা ভার্সন)</a>
-<!-- বাংলা ব্যাকরণ English Version PDF লিংক -->
-<a class="b8-btn en" href="https://drive.google.com/file/d/1O0aS5cJsRDqc47nIWY2uVLqldAEZGtk-/view" target="_blank" rel="noopener">📥 বাংলা ব্যাকরণ (English Version)</a>
+<a class="b8-btn" href="https://drive.google.com/file/d/1O0aS5cJsRDqc47nIWY2uVLqldAEZGtk-/view" target="_blank" rel="noopener">📥 বাংলা ব্যাকরণ PDF</a>
 </div>
+<p class="b8-sub">বাংলা ভার্সন ও English Version — দুই ভার্সনের শিক্ষার্থীরাই এই একই বাংলা বই পড়ে, তাই লিংক একটি।</p>
 </div>
 
 <!-- ===================== ইংরেজি ===================== -->
-<h2 id="class-8-english-book-pdf">Class 8 English Book PDF 2027</h2>
+<h2 id="class-8-english-book-pdf">Class 8 English Book PDF</h2>
 <p>ইংরেজিতেও দুটি বই: ১ম পত্রের জন্য <strong>English For Today</strong> এবং ২য় পত্রের জন্য <strong>English Grammar and Composition</strong>।</p>
 
 <div class="b8-book" id="english-for-today">
 <h3>English For Today Class 8 PDF</h3>
-<div class="b8-sub">class 8 english 1st paper book pdf · english for today class 8 pdf 2027</div>
 <p>Reading, writing, listening ও speaking — চার দক্ষতার ওপর ভিত্তি করে সাজানো ইউনিটভিত্তিক বই।</p>
-<div class="b8-btns">
-<!-- English For Today PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 English For Today (বাংলা ভার্সন)</a>
-<!-- English For Today English Version PDF লিংক -->
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 English For Today (English Version)</a>
-</div>
 </div>
 
 <div class="b8-book" id="english-grammar">
 <h3>English Grammar and Composition Class 8 PDF</h3>
-<div class="b8-sub">class 8 english 2nd paper book pdf · class 8 english grammar book pdf</div>
 <p>Parts of speech, tense, voice, narration থেকে শুরু করে paragraph, letter ও composition লেখার নিয়ম।</p>
-<div class="b8-btns">
-<!-- English Grammar PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 English Grammar (বাংলা ভার্সন)</a>
-<!-- English Grammar English Version PDF লিংক -->
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 English Grammar (English Version)</a>
-</div>
 </div>
 
 <!-- ===================== গণিত ===================== -->
-<h2 id="class-8-math-book-pdf">Class 8 Math Book PDF 2027 | অষ্টম শ্রেণির গণিত বই</h2>
+<h2 id="class-8-math-book-pdf">Class 8 Math Book PDF | অষ্টম শ্রেণির গণিত বই</h2>
 <div class="b8-book">
 <h3>অষ্টম শ্রেণির গণিত বই PDF <span class="b8-tag">বাংলা + English Version</span></h3>
-<div class="b8-sub">class 8 math book pdf · class 8 mathematics english version pdf · ৮ম শ্রেণির গণিত বই ২০২৭</div>
 <p>বীজগণিত, জ্যামিতি, পরিমিতি, পরিসংখ্যান ও পাটিগণিতের অধ্যায় নিয়ে অষ্টম শ্রেণির গণিত বই। নবম শ্রেণিতে যে বিভাগই নাও, এই বইয়ের বীজগণিত ও জ্যামিতির ভিত্তি লাগবেই — তাই উদাহরণগুলো নিজে হাতে করে দেখো।</p>
 <div class="b8-btns">
-<!-- গণিত বাংলা ভার্সন PDF লিংক -->
 <a class="b8-btn" href="https://drive.egovcloud.gov.bd/index.php/s/h4caIbfzbyxWmNc" target="_blank" rel="noopener">📥 গণিত (বাংলা ভার্সন)</a>
-<!-- Mathematics English Version PDF লিংক -->
 <a class="b8-btn en" href="https://drive.egovcloud.gov.bd/index.php/s/ZfnMbBttCHDze03" target="_blank" rel="noopener">📥 Mathematics (English Version)</a>
 </div>
 </div>
 
 <!-- ===================== বিজ্ঞান ===================== -->
-<h2 id="class-8-science-book-pdf">Class 8 Science Book PDF 2027 | অষ্টম শ্রেণির বিজ্ঞান বই</h2>
+<h2 id="class-8-science-book-pdf">Class 8 Science Book PDF | অষ্টম শ্রেণির বিজ্ঞান বই</h2>
 <div class="b8-book">
 <h3>অষ্টম শ্রেণির বিজ্ঞান বই PDF <span class="b8-tag">বাংলা + English Version</span></h3>
-<div class="b8-sub">class 8 science book pdf · class 8 science english version pdf · বিজ্ঞান অষ্টম শ্রেণি ২০২৭</div>
 <p>পদার্থ, রসায়ন ও জীববিজ্ঞানের প্রাথমিক ধারণা এক বইয়ে। চিত্র আঁকা ও সংজ্ঞা মুখস্থের পাশাপাশি অধ্যায়ের শেষের প্রশ্নগুলো অনুশীলন করলে ভালো প্রস্তুতি হয়।</p>
 <div class="b8-btns">
-<!-- বিজ্ঞান বাংলা ভার্সন PDF লিংক -->
 <a class="b8-btn" href="https://drive.egovcloud.gov.bd/index.php/s/0bOss47EGDKxsPp" target="_blank" rel="noopener">📥 বিজ্ঞান (বাংলা ভার্সন)</a>
-<!-- Science English Version PDF লিংক -->
 <a class="b8-btn en" href="https://drive.egovcloud.gov.bd/index.php/s/hWgUmIiezU5p96k" target="_blank" rel="noopener">📥 Science (English Version)</a>
 </div>
 </div>
 
 <!-- ===================== ICT ===================== -->
-<h2 id="class-8-ict-book-pdf">Class 8 ICT Book PDF 2027 | তথ্য ও যোগাযোগ প্রযুক্তি</h2>
+<h2 id="class-8-ict-book-pdf">Class 8 ICT Book PDF | তথ্য ও যোগাযোগ প্রযুক্তি</h2>
 <div class="b8-book">
 <h3>অষ্টম শ্রেণির তথ্য ও যোগাযোগ প্রযুক্তি বই PDF <span class="b8-tag">বাংলা + English Version</span></h3>
-<div class="b8-sub">class 8 ict book pdf · class 8 ict english version pdf · আইসিটি বই অষ্টম শ্রেণি</div>
 <p>কম্পিউটার, ইন্টারনেট, নেটওয়ার্ক ও নিরাপদ প্রযুক্তি ব্যবহারের ধারণা। ছোট বই, কিন্তু ব্যবহারিক অংশ কম্পিউটারে হাতে-কলমে করে নিলে মনে থাকে বেশি।</p>
 <div class="b8-btns">
-<!-- ICT বাংলা ভার্সন PDF লিংক -->
 <a class="b8-btn" href="https://drive.egovcloud.gov.bd/index.php/s/ipadnjIh0hQ7xMR" target="_blank" rel="noopener">📥 ICT (বাংলা ভার্সন)</a>
-<!-- ICT English Version PDF লিংক -->
 <a class="b8-btn en" href="https://drive.egovcloud.gov.bd/index.php/s/vCt3YubmtL750t7" target="_blank" rel="noopener">📥 ICT (English Version)</a>
 </div>
 </div>
 
 <!-- ===================== BGS ===================== -->
-<h2 id="class-8-bgs-book-pdf">বাংলাদেশ ও বিশ্বপরিচয় PDF ২০২৭ | Class 8 BGS Book</h2>
+<h2 id="class-8-bgs-book-pdf">বাংলাদেশ ও বিশ্বপরিচয় PDF | Class 8 BGS Book</h2>
 <div class="b8-book">
 <h3>অষ্টম শ্রেণির বাংলাদেশ ও বিশ্বপরিচয় বই PDF <span class="b8-tag">বাংলা + English Version</span></h3>
-<div class="b8-sub">class 8 bgs book pdf · bangladesh and global studies class 8 pdf · বাওবি অষ্টম শ্রেণি ২০২৭</div>
 <p>বাংলাদেশের ইতিহাস, ভূগোল, অর্থনীতি, নাগরিকতা ও বিশ্ব সম্পর্কে ধারণা। <strong>২০২৭ সালে এই বইয়ের ইতিহাস অংশে পরিমার্জন এসেছে</strong>, তাই পুরোনো বছরের বই দিয়ে না পড়ে নতুন সংস্করণটাই পড়ো।</p>
-<div class="b8-btns">
-<!-- বাংলাদেশ ও বিশ্বপরিচয় বাংলা ভার্সন PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 বাংলাদেশ ও বিশ্বপরিচয় (বাংলা)</a>
-<!-- BGS English Version PDF লিংক -->
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 Bangladesh &amp; Global Studies (EV)</a>
-</div>
 </div>
 
 <!-- ===================== ধর্ম ===================== -->
-<h2 id="class-8-religion-book-pdf">অষ্টম শ্রেণির ধর্ম শিক্ষা বই PDF ২০২৭</h2>
+<h2 id="class-8-religion-book-pdf">অষ্টম শ্রেণির ধর্ম শিক্ষা বই PDF</h2>
 <p>ধর্ম শিক্ষার ৪টি বইয়ের মধ্যে প্রত্যেক শিক্ষার্থী নিজের ধর্মের ১টি বই পড়ে।</p>
 
 <div class="b8-book" id="islam-shikkha">
 <h3>ইসলাম শিক্ষা PDF – Class 8 Islam Book</h3>
-<div class="b8-sub">class 8 islam shikkha book pdf · class 8 islamic studies pdf</div>
-<div class="b8-btns">
-<!-- ইসলাম শিক্ষা বাংলা PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 ইসলাম শিক্ষা (বাংলা)</a>
-<!-- Islamic Studies EV PDF লিংক -->
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 Islamic Studies (EV)</a>
-</div>
 </div>
 
 <div class="b8-book" id="hindu-dhormo">
 <h3>হিন্দুধর্ম শিক্ষা PDF – Class 8 Hindu Religion Book</h3>
-<div class="b8-sub">class 8 hindu dharma book pdf · hindu religion studies class 8</div>
-<div class="b8-btns">
-<!-- হিন্দুধর্ম শিক্ষা PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 হিন্দুধর্ম শিক্ষা (বাংলা)</a>
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 Hindu Religion Studies (EV)</a>
-</div>
 </div>
 
 <div class="b8-book" id="christian-dhormo">
 <h3>খ্রিষ্টধর্ম শিক্ষা PDF – Class 8 Christian Religion Book</h3>
-<div class="b8-sub">class 8 christian religion book pdf</div>
-<div class="b8-btns">
-<!-- খ্রিষ্টধর্ম শিক্ষা PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 খ্রিষ্টধর্ম শিক্ষা (বাংলা)</a>
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 Christian Religion Studies (EV)</a>
-</div>
 </div>
 
 <div class="b8-book" id="bouddho-dhormo">
 <h3>বৌদ্ধধর্ম শিক্ষা PDF – Class 8 Buddhist Religion Book</h3>
-<div class="b8-sub">class 8 buddhist religion book pdf</div>
-<div class="b8-btns">
-<!-- বৌদ্ধধর্ম শিক্ষা PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 বৌদ্ধধর্ম শিক্ষা (বাংলা)</a>
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 Buddhist Religion Studies (EV)</a>
-</div>
 </div>
 
 <!-- ===================== ঐচ্ছিক ===================== -->
-<h2 id="class-8-optional-book-pdf">অষ্টম শ্রেণির ঐচ্ছিক বিষয়ের বই PDF ২০২৭</h2>
+<h2 id="class-8-optional-book-pdf">অষ্টম শ্রেণির ঐচ্ছিক বিষয়ের বই PDF</h2>
 <p>ঐচ্ছিক বিষয় স্কুল ঠিক করে দেয়। তোমার স্কুল যে বিষয়টি পড়ায়, শুধু সেই বইটি ডাউনলোড করলেই চলবে।</p>
 
 <div class="b8-book" id="krishi-shikkha">
 <h3>কৃষিশিক্ষা PDF – Class 8 Agriculture Book</h3>
-<div class="b8-sub">class 8 agriculture book pdf · কৃষিশিক্ষা অষ্টম শ্রেণি</div>
-<div class="b8-btns">
-<!-- কৃষিশিক্ষা PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 কৃষিশিক্ষা (বাংলা)</a>
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 Agriculture Studies (EV)</a>
-</div>
 </div>
 
 <div class="b8-book" id="garhosthyo-biggan">
 <h3>গার্হস্থ্যবিজ্ঞান PDF – Class 8 Home Science Book</h3>
-<div class="b8-sub">class 8 home science book pdf</div>
-<div class="b8-btns">
-<!-- গার্হস্থ্যবিজ্ঞান PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 গার্হস্থ্যবিজ্ঞান (বাংলা)</a>
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 Home Science (EV)</a>
-</div>
 </div>
 
 <div class="b8-book" id="sharirik-shikkha">
 <h3>শারীরিক শিক্ষা ও স্বাস্থ্য PDF – Class 8 Physical Education Book</h3>
-<div class="b8-sub">class 8 physical education book pdf</div>
-<div class="b8-btns">
-<!-- শারীরিক শিক্ষা PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 শারীরিক শিক্ষা (বাংলা)</a>
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 Physical Education (EV)</a>
-</div>
 </div>
 
 <div class="b8-book" id="kormo-shikkha">
 <h3>কর্ম ও জীবনমুখী শিক্ষা PDF – Class 8 Work and Life Oriented Education</h3>
-<div class="b8-sub">class 8 work and life oriented education pdf</div>
-<div class="b8-btns">
-<!-- কর্ম ও জীবনমুখী শিক্ষা PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 কর্ম ও জীবনমুখী শিক্ষা (বাংলা)</a>
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 Work &amp; Life Oriented (EV)</a>
-</div>
 </div>
 
 <div class="b8-book" id="charu-karukola">
 <h3>চারু ও কারুকলা PDF – Class 8 Arts and Crafts Book</h3>
-<div class="b8-sub">class 8 arts and crafts book pdf</div>
-<div class="b8-btns">
-<!-- চারু ও কারুকলা PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 চারু ও কারুকলা (বাংলা)</a>
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 Arts and Crafts (EV)</a>
-</div>
 </div>
 
 <div class="b8-book" id="arabic">
 <h3>সহজ আরবি পাঠ PDF – Class 8 Arabic Book</h3>
-<div class="b8-sub">class 8 arabic book pdf</div>
-<div class="b8-btns">
-<!-- আরবি PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 সহজ আরবি পাঠ (বাংলা ভার্সন)</a>
-<!-- সহজ আরবি পাঠ English Version PDF লিংক -->
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 সহজ আরবি পাঠ (English Version)</a>
-</div>
 </div>
 
 <div class="b8-book" id="sanskrit">
 <h3>সংস্কৃত PDF – Class 8 Sanskrit Book</h3>
-<div class="b8-sub">class 8 sanskrit book pdf</div>
-<div class="b8-btns">
-<!-- সংস্কৃত PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 সংস্কৃত (বাংলা ভার্সন)</a>
-<!-- সংস্কৃত English Version PDF লিংক -->
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 সংস্কৃত (English Version)</a>
-</div>
 </div>
 
 <div class="b8-book" id="pali">
 <h3>পালি PDF – Class 8 Pali Book</h3>
-<div class="b8-sub">class 8 pali book pdf</div>
-<div class="b8-btns">
-<!-- পালি PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 পালি (বাংলা ভার্সন)</a>
-<!-- পালি English Version PDF লিংক -->
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 পালি (English Version)</a>
-</div>
 </div>
 
 <div class="b8-book" id="songit">
 <h3>সংগীত PDF – Class 8 Music Book</h3>
-<div class="b8-sub">class 8 music book pdf · সংগীত অষ্টম শ্রেণি</div>
-<div class="b8-btns">
-<!-- সংগীত PDF লিংক -->
-<a class="b8-btn" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 সংগীত (বাংলা ভার্সন)</a>
-<!-- সংগীত English Version PDF লিংক -->
-<a class="b8-btn en" href="https://nctb.gov.bd/" target="_blank" rel="noopener">📥 সংগীত (English Version)</a>
-</div>
 </div>
 
 <!-- ===================== পরিবর্তন ===================== -->
@@ -419,7 +300,7 @@ draft: false
 <p>তালিকায় ২২টি, কিন্তু একজন শিক্ষার্থী সাধারণত ১১টি পড়ে — ৯টি আবশ্যিক, নিজের ধর্মের ১টি, আর স্কুল-নির্ধারিত ১টি ঐচ্ছিক বিষয়।</p>
 </details>
 <details>
-<summary>Class 8 math book PDF 2027 কোথায় পাবো?</summary>
+<summary>Class 8 math book PDF কোথায় পাবো?</summary>
 <p>উপরের <a href="#class-8-math-book-pdf">গণিত অংশে</a> বাংলা ভার্সন ও English Version দুটোরই লিংক আছে।</p>
 </details>
 <details>
@@ -449,7 +330,7 @@ draft: false
      "acceptedAnswer": {"@type": "Answer", "text": "NCTB সাধারণত নতুন শিক্ষাবর্ষ শুরুর আগেই বইয়ের অনলাইন সংস্করণ তাদের ওয়েবসাইটে প্রকাশ করে। ২০২৬ শিক্ষাবর্ষের বই ২০২৫ সালের ২৮ ডিসেম্বর প্রকাশ হয়েছিল। ২০২৭ সালের বই প্রকাশ হলেই এই পেজের প্রতিটি লিংক আপডেট করা হবে।"}},
     {"@type": "Question", "name": "অষ্টম শ্রেণিতে মোট কয়টি বই?",
      "acceptedAnswer": {"@type": "Answer", "text": "NCTB-র তালিকায় অষ্টম শ্রেণির মোট ২২টি বই আছে। তবে একজন শিক্ষার্থী সাধারণত ১১টি বই পড়ে — ৯টি আবশ্যিক, নিজের ধর্মের ১টি এবং স্কুল-নির্ধারিত ১টি ঐচ্ছিক বিষয়।"}},
-    {"@type": "Question", "name": "Class 8 math book PDF 2027 কোথায় পাবো?",
+    {"@type": "Question", "name": "Class 8 math book PDF কোথায় পাবো?",
      "acceptedAnswer": {"@type": "Answer", "text": "এই পেজের গণিত অংশে অষ্টম শ্রেণির গণিত (বাংলা ভার্সন) ও Mathematics (English Version) বইয়ের আলাদা PDF লিংক দেওয়া আছে। অফিসিয়াল উৎস NCTB-র ওয়েবসাইট nctb.gov.bd।"}},
     {"@type": "Question", "name": "২০২৭ সালের বইয়ে কি পরিবর্তন এসেছে?",
      "acceptedAnswer": {"@type": "Answer", "text": "NCTB জানিয়েছে, ২০২৭ শিক্ষাবর্ষের জন্য প্রাথমিক থেকে নবম শ্রেণি পর্যন্ত ইংরেজি ভার্সনসহ ৬০১টি পাঠ্যবই পরিমার্জন করা হয়েছে। বিশেষ করে বাংলাদেশ ও বিশ্বপরিচয় বইয়ের ইতিহাস অংশে পরিবর্তন এসেছে। শিক্ষাক্রমে বড় পরিমার্জনের পরিকল্পনা ২০২৮ সালের জন্য।"}},

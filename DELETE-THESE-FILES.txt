@@ -1,0 +1,5 @@
+GitHub থেকে এই ৩টি ফাইল মুছে ফেলুন (Delete file):
+
+static/emis/index.html                  (EMIS শিক্ষক-তথ্য টুল বন্ধ; /emis/ এখন 410 Gone দেখাবে)
+content/admission/bup-fbs-2.json        (BUP FBS ডুপ্লিকেট; পুরোনো URL bup-fbs-এ 301 রিডাইরেক্ট হবে)
+content/admission/medical-1.json        (মেডিকেল ডুপ্লিকেট; তথ্য medical.json-এ একসাথে করা হয়েছে)

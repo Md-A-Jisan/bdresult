@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "bdresult",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
@@ -9,13 +9,10 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/institutions/*",
-      "/institution/*",
-      "/districts/*",
-      "/upazilas/*",
-      "/results/*",
-      "/api/*",
-      "/sitemap-institutions.xml"
+      "/*",
+      "!/assets/*",
+      "!/uploads/*",
+      "!/admin/*"
     ]
   },
   "d1_databases": [

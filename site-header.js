@@ -5,6 +5,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': 
 
 const CHEV = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
+// Only categories that have at least one published post are passed in (empty ones are hidden).
 // Order = priority. Links that do not fit on the screen automatically go under "আরও".
 function navItems(cats) {
   return [
@@ -12,12 +13,11 @@ function navItems(cats) {
     ['শিক্ষাপ্রতিষ্ঠান', '/institutions/'],
     ['ভর্তি ক্যালেন্ডার', '/admission-calendar/'],
     ['বোর্ড রেজাল্ট', '/board-result/'],
-    ['EMIS টুল', '/emis/'],
     ['NU রেজাল্ট', '/nu-result/'],
     ...(cats || []).map((c) => [c.name, '/category/' + c.slug + '/']),
     ['SSC GPA ক্যালকুলেটর', '/ssc-gpa-calculator/'],
     ['বাংলা টাইপিং টেস্ট', '/bangla-typing-test/'],
-    ['NU কভার পেজ ', '/nu-assignment-cover-page/'],
+    ['NU কভার পেজ', '/nu-assignment-cover-page/'],
   ];
 }
 

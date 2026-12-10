@@ -110,6 +110,7 @@ collections:
     fields:
       - {label: "URL Slug (ইংরেজি, যেমন du-a) — একবার দিলে বদলাবেন না", name: slug, widget: string, pattern: ['^[a-z0-9][a-z0-9-]*$', 'শুধু a-z, 0-9 ও - ব্যবহার করুন']}
       - {label: "প্রকাশিত (বন্ধ করলে সাইটে দেখাবে না)", name: published, widget: boolean, default: true}
+      - {label: "Noindex (গুগলে ইনডেক্স হবে না; কম তথ্যের পেজ এমনিতেই noindex থাকে)", name: noindex, widget: boolean, default: false, required: false}
       - {label: "বিশ্ববিদ্যালয়ের পূর্ণ নাম (বাংলা)", name: university_bn, widget: string}
       - {label: "সংক্ষিপ্ত নাম (টেবিলে দেখাবে, যেমন ঢাবি)", name: short_bn, widget: string, required: false}
       - {label: "English Name", name: university_en, widget: string, required: false}

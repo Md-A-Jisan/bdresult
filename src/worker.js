@@ -4,6 +4,7 @@
 // ============================================================================
 
 import siteHeader from '../site-header.js';
+import siteFooter from '../site-footer.js';
 import SETTINGS from '../content/settings.json';
 
 const SITE_URL = 'https://bdresult.me';
@@ -191,6 +192,79 @@ async function ensureSiteConfig(env) {
   } catch (e) { /* config optional */ }
 }
 
+// ---- Header categories: only categories that have posts (list comes from build.js -> site-config.json) ----
+const headerCats = () => {
+  const act = SITE_CFG && Array.isArray(SITE_CFG.activeCats) ? SITE_CFG.activeCats : null;
+  return act ? (SETTINGS.categories || []).filter((c) => act.includes(c.slug)) : (SETTINGS.categories || []);
+};
+
+// ---- Extra tables (created on first use; also in migrations/0004_*.sql) ----
+let EXTRA_TABLES_READY = false;
+async function ensureExtraTables(env) {
+  if (EXTRA_TABLES_READY || !env.DB) return;
+  await env.DB.batch([
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS seo_index_overrides (path TEXT PRIMARY KEY, robots TEXT NOT NULL CHECK (robots IN ('index','noindex')), note TEXT, updated_by_admin_id INTEGER, updated_at TEXT DEFAULT (datetime('now')))`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS contact_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL, topic TEXT, page_url TEXT, message TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', ip_hash TEXT, created_at TEXT DEFAULT (datetime('now')))`)
+  ]);
+  EXTRA_TABLES_READY = true;
+}
+
+// ---- Admin "Index / Noindex" overrides: path -> 'index' | 'noindex' (cached 60 s per isolate) ----
+let SEO_OVR = null, SEO_OVR_AT = 0;
+const normPath = (p) => { let x = String(p || '').trim(); try { if (/^https?:/i.test(x)) x = new URL(x).pathname; } catch (e) {} x = x.split(/[?#]/)[0]; if (!x.startsWith('/')) x = '/' + x; if (!/\.[a-z0-9]+$/i.test(x) && !x.endsWith('/')) x += '/'; return x; };
+async function getSeoOverrides(env) {
+  if (SEO_OVR && Date.now() - SEO_OVR_AT < 60000) return SEO_OVR;
+  try {
+    await ensureExtraTables(env);
+    const r = await env.DB.prepare(`SELECT path, robots FROM seo_index_overrides`).all();
+    SEO_OVR = new Map((r.results || []).map((x) => [x.path, x.robots]));
+  } catch (e) { SEO_OVR = SEO_OVR || new Map(); }
+  SEO_OVR_AT = Date.now();
+  return SEO_OVR;
+}
+const ROBOTS_INDEX = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
+const ROBOTS_NOINDEX = 'noindex,follow';
+
+// Apply an override to any HTML response (worker-rendered or static asset)
+async function applyRobotsOverride(res, env, path) {
+  const ct = res.headers.get('Content-Type') || '';
+  if (!/text\/html/i.test(ct) || res.status !== 200) return res;
+  const ovr = (await getSeoOverrides(env)).get(normPath(path));
+  if (!ovr) return res;
+  const value = ovr === 'noindex' ? ROBOTS_NOINDEX : ROBOTS_INDEX;
+  let seen = false;
+  const out = new HTMLRewriter()
+    .on('meta[name="robots"]', { element(el) { seen = true; el.setAttribute('content', value); } })
+    .on('head', { element(el) { el.onEndTag((end) => { if (!seen) end.before(`<meta name="robots" content="${value}">`, { html: true }); }); } })
+    .transform(res);
+  const h = new Headers(out.headers);
+  h.delete('X-Robots-Tag');
+  if (ovr === 'noindex') h.set('X-Robots-Tag', 'noindex');
+  return new Response(out.body, { status: out.status, headers: h });
+}
+
+// Remove noindexed URLs from a sitemap XML (static sitemaps built by build.js)
+async function filterSitemap(res, env) {
+  if (res.status !== 200) return res;
+  const ovr = await getSeoOverrides(env);
+  const blocked = [...ovr].filter(([, v]) => v === 'noindex').map(([k]) => k);
+  if (!blocked.length) return res;
+  const xml = await res.text();
+  const out = xml.replace(/<url>[\s\S]*?<\/url>/g, (u) => { const m = u.match(/<loc>([^<]+)<\/loc>/); return m && blocked.includes(normPath(m[1])) ? '' : u; });
+  const h = new Headers(res.headers); h.delete('Content-Length');
+  return new Response(out, { status: 200, headers: h });
+}
+
+// Moved / removed URLs
+const REDIRECTS = {
+  '/admission-calendar/bup-fbs-2/': '/admission-calendar/bup-fbs/',
+  '/category/syllabus/': '/category/books/'
+};
+const GONE = ['/emis/', '/emis/index.html'];
+
+// Generic admission text shared by many institutions (e.g. every Zilla School) is replaced by a link to one guide
+const ADMISSION_GUIDE = { url: '/government-school-admission-online-application-2027/', title: 'সরকারি স্কুলে ভর্তির সাধারণ নিয়ম ও অনলাইন আবেদন গাইড' };
+
 async function hashIp(ip) {
   const data = new TextEncoder().encode((ip || '0.0.0.0') + '-bdresult-salt');
   const buf = await crypto.subtle.digest('SHA-256', data);
@@ -209,12 +283,13 @@ const ADMIN_ROLE_PERMISSIONS = {
     ...ADMIN_READ_ACCESS,
     'POST /institutions', 'POST /institutions/bulk', 'POST /categories', 'POST /locations',
     'POST /results', 'POST /reviews', 'POST /posts', 'POST /posts/sync-legacy', 'POST /import',
-    'GET /corrections', 'POST /corrections', 'GET /media', 'POST /media', 'GET /seo-audit'
+    'GET /corrections', 'POST /corrections', 'GET /media', 'POST /media', 'GET /seo-audit',
+    'GET /seo-index', 'POST /seo-index', 'GET /contact-messages', 'POST /contact-messages'
   ],
   // Verifier: verification, review moderation, corrections, SEO audit.
   verifier: [
     ...ADMIN_READ_ACCESS,
-    'POST /institutions/bulk', 'POST /reviews', 'GET /corrections', 'POST /corrections', 'GET /seo-audit'
+    'POST /institutions/bulk', 'POST /reviews', 'GET /corrections', 'POST /corrections', 'GET /seo-audit', 'GET /seo-index'
   ],
   // Contributor: read + media + posts (draft only; cannot touch a published post).
   contributor: [
@@ -414,14 +489,9 @@ function renderPublicLayout({ title, desc, path, body, type = 'website', img, sc
   ${SITE_CFG && SITE_CFG.gaHtml ? SITE_CFG.gaHtml : ''}
 </head>
 <body>
-  ${siteHeader({ name: SITE_NAME, cats: SETTINGS.categories })}
+  ${siteHeader({ name: SITE_NAME, cats: headerCats() })}
   <main class="w" id="main">${body}</main>
-  <footer>
-    <div class="w">
-      <p><a href="/">হোম</a> · <a href="/institutions/">শিক্ষাপ্রতিষ্ঠান ডিরেক্টরি</a> · <a href="/results/compare/">ফলাফল তুলনা</a> · <a href="/about/">আমাদের সম্পর্কে</a> · <a href="/contact/">যোগাযোগ</a> · <a href="/privacy-policy/">প্রাইভেসি পলিসি</a></p>
-      <p>© ${new Date().getFullYear()} ${SITE_NAME}.me — বাংলাদেশ শিক্ষা তথ্য ও শিক্ষাপ্রতিষ্ঠান ডিরেক্টরি</p>
-    </div>
-  </footer>
+  ${siteFooter({ name: SITE_NAME })}
 <script src="/assets/site-header.js?v=20261128b" defer></script>
   </body>
 </html>`;
@@ -560,7 +630,8 @@ async function handlePublicDirectory(req, env, routeContext) {
   }
 
   const hasQueryParams = Boolean(q || divisionSlug || url.searchParams.get('district') || url.searchParams.get('type') || url.searchParams.get('upazila') || page > 1);
-  const shouldNoindex = hasQueryParams || total === 0;
+  // District & upazila listing pages are thin (just a list) -> always noindex (admin can override per URL)
+  const shouldNoindex = hasQueryParams || total === 0 || Boolean(routeContext.districtSlug || routeContext.upazilaSlug);
 
   const listHtml = items.length ? items.map(inst => `
     <article class="inst-item">
@@ -821,6 +892,24 @@ async function handleInstitutionProfile(req, env, slug) {
 
   const isIndexable = isInstitutionIndexable(inst);
 
+  // Admission text copied onto many profiles (e.g. the same Zilla School rules everywhere) is generic:
+  // it is replaced by a link to one guide so each profile keeps only this school's own facts.
+  let admissionIsGeneric = false;
+  if (inst.admission_info_bn && String(inst.admission_info_bn).trim().length > 80) {
+    const dup = await env.DB.prepare(`SELECT COUNT(*) AS c FROM institutions WHERE admission_info_bn = ? AND id != ?`).bind(inst.admission_info_bn, inst.id).first();
+    admissionIsGeneric = Boolean(dup && Number(dup.c) >= 1);
+  }
+  const hasAdmission = Boolean(inst.admission_info_bn || inst.official_admission_url);
+  const genderLabel = inst.gender_type === 'boys' ? 'বালক' : inst.gender_type === 'girls' ? 'বালিকা' : inst.gender_type === 'co-education' ? 'সহশিক্ষা (Co-education)' : '';
+  const academicRows = [
+    levels.length ? ['শিক্ষা স্তর', levels.join(', ')] : null,
+    groups.length ? ['বিভাগ / গ্রুপসমূহ', groups.join(', ')] : null,
+    programs.length ? ['চালুকৃত কোর্স / প্রোগ্রাম', programs.join(', ')] : null,
+    genderLabel ? ['শিক্ষার্থীর ধরন', genderLabel] : null
+  ].filter(Boolean);
+  const hasResultsBlock = results.length > 0;
+  const hasEditorial = editorialReviews.length > 0;
+
   const seoTitle = inst.seo_title || `${inst.name_bn} (${inst.name_en}) - ${inst.eiin ? `EIIN ${inst.eiin}, ` : ''}ভর্তি, রেজাল্ট ও ঠিকানা | ${SITE_NAME}`;
   const seoDesc = inst.seo_description || `${inst.name_bn} (${inst.name_en}), ${inst.upazila_bn}, ${inst.district_bn}-এর অফিশিয়াল EIIN নম্বর, বোর্ড পরীক্ষার ফলাফল, পাসের হার, ভর্তি তথ্য এবং যোগাযোগের বিস্তারিত প্রোফাইল।`;
 
@@ -904,10 +993,10 @@ async function handleInstitutionProfile(req, env, slug) {
       ${latest.length ? `<a class="prof-latest" href="#results"><span>সর্বশেষ ফলাফল</span>${latest.map(r => `<strong>${esc(r.exam_type)} ${esc(r.exam_year)}: পাস ${esc(r.pass_rate)}%</strong>`).join('')}</a>` : ''}
 
       <div class="quick-grid">
-        <div class="q-stat"><small>EIIN নম্বর</small><strong>${esc(inst.eiin || 'প্রযোজ্য নয়')}</strong></div>
-        <div class="q-stat"><small>প্রতিষ্ঠার সাল</small><strong>${esc(inst.established_year || 'যাচাইকৃত নয়')}</strong></div>
-        <div class="q-stat"><small>ব্যবস্থাপনা</small><strong title="${esc(mgmtMap[inst.management_type] || '')}">${esc(String(mgmtMap[inst.management_type] || 'অজানা').replace(/\s*\([^)]*\)/g, ''))}</strong></div>
-        <div class="q-stat"><small>শিক্ষা বোর্ড</small><strong>${esc(inst.education_board || 'প্রযোজ্য নয়')}</strong></div>
+        ${inst.eiin ? `<div class="q-stat"><small>EIIN নম্বর</small><strong>${esc(inst.eiin)}</strong></div>` : ''}
+        ${inst.established_year ? `<div class="q-stat"><small>প্রতিষ্ঠার সাল</small><strong>${esc(inst.established_year)}</strong></div>` : ''}
+        ${mgmtMap[inst.management_type] && inst.management_type !== 'unknown' ? `<div class="q-stat"><small>ব্যবস্থাপনা</small><strong title="${esc(mgmtMap[inst.management_type])}">${esc(String(mgmtMap[inst.management_type]).replace(/\s*\([^)]*\)/g, ''))}</strong></div>` : ''}
+        ${inst.education_board ? `<div class="q-stat"><small>শিক্ষা বোর্ড</small><strong>${esc(inst.education_board)}</strong></div>` : ''}
         <div class="q-stat wide"><small>অবস্থান</small><strong><a href="/upazilas/${esc(inst.upazila_slug)}/">${esc(inst.upazila_bn)}</a>, <a href="/districts/${esc(inst.district_slug)}/">${esc(inst.district_bn)}</a></strong></div>
       </div>
     </section>`;
@@ -915,12 +1004,12 @@ async function handleInstitutionProfile(req, env, slug) {
 
     <nav class="toc-nav" aria-label="প্রোফাইল সেকশন নেভিগেশন">
       <a href="#overview">পরিচিতি</a>
-      <a href="#academic">একাডেমিক তথ্য</a>
-      <a href="#admission">ভর্তি তথ্য</a>
-      ${hideResults ? '' : `<a href="#results">বোর্ড ফলাফল</a>`}
+      ${academicRows.length ? `<a href="#academic">একাডেমিক তথ্য</a>` : ''}
+      ${hasAdmission ? `<a href="#admission">ভর্তি তথ্য</a>` : ''}
+      ${hasResultsBlock ? `<a href="#results">বোর্ড ফলাফল</a>` : ''}
       <a href="#location">ঠিকানা ও যোগাযোগ</a>
       ${inst.history_bn ? `<a href="#history">ইতিহাস</a>` : ''}
-      <a href="#reviews">বিশ্লেষণ ও রিভিউ</a>
+      <a href="#reviews">${hasEditorial ? 'বিশ্লেষণ ও রিভিউ' : 'মতামত'}</a>
       <a href="#transparency">তথ্যসূত্র ও সংশোধন</a>
     </nav>
 
@@ -932,32 +1021,24 @@ async function handleInstitutionProfile(req, env, slug) {
           ${isRichHtml(inst.overview_bn) ? sanitizeRich(inst.overview_bn) : `<p>${esc(inst.overview_bn || `${inst.name_bn} (${inst.name_en}) ${inst.district_bn} জেলার ${inst.upazila_bn} উপজেলায় অবস্থিত একটি শিক্ষাপ্রতিষ্ঠান।`)}</p>`}
         </section>
 
-        <!-- C. ACADEMIC INFORMATION -->
-        <section id="academic" class="prof-sec">
+        <!-- C. ACADEMIC INFORMATION (only rows with real data; whole block hidden when empty) -->
+        ${academicRows.length ? `<section id="academic" class="prof-sec">
           <h2>একাডেমিক তথ্য (Academic Information)</h2>
-          <div class="tbl-wrap">
-            <table class="data-tbl">
-              <tbody>
-                <tr><th>শিক্ষা স্তর</th><td>${levels.length ? esc(levels.join(', ')) : 'এখনো যাচাই করা হয়নি'}</td></tr>
-                <tr><th>বিভাগ / গ্রুপসমূহ</th><td>${groups.length ? esc(groups.join(', ')) : 'প্রযোজ্য নয় বা যাচাইকৃত নয়'}</td></tr>
-                <tr><th>চালুকৃত কোর্স / প্রোগ্রাম</th><td>${programs.length ? esc(programs.join(', ')) : 'তথ্য সংযোজন চলমান'}</td></tr>
-                <tr><th>শিক্ষার্থীর ধরন</th><td>${inst.gender_type === 'boys' ? 'বালক' : inst.gender_type === 'girls' ? 'বালিকা' : inst.gender_type === 'co-education' ? 'সহশিক্ষা (Co-education)' : 'উল্লেখ নেই'}</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+          <div class="tbl-wrap"><table class="data-tbl"><tbody>
+            ${academicRows.map((r) => `<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('')}
+          </tbody></table></div>
+        </section>` : ''}
 
-        <!-- D. ADMISSION INFORMATION -->
-        <section id="admission" class="prof-sec">
+        <!-- D. ADMISSION INFORMATION (school-specific only; generic rules live in one guide) -->
+        ${hasAdmission ? `<section id="admission" class="prof-sec">
           <h2>ভর্তি সংক্রান্ত তথ্য (Admission Information)</h2>
-          ${inst.admission_info_bn
-            ? formatText(inst.admission_info_bn)
-            : `<p>এই প্রতিষ্ঠানের সুনির্দিষ্ট ভর্তি বিজ্ঞপ্তি এখনো ডাটাবেসে যুক্ত হয়নি। সাধারণত শিক্ষা মন্ত্রণালয় ও সংশ্লিষ্ট শিক্ষা বোর্ডের কেন্দ্রীয় নীতিমালা অনুযায়ী ভর্তি কার্যক্রম পরিচালিত হয়।</p>`}
-          ${inst.official_admission_url ? `<p><a href="${esc(formatExternalUrl(inst.official_admission_url))}" target="_blank" rel="noopener noreferrer">অফিশিয়াল ভর্তি পোর্টাল দেখুন ↗</a></p>` : ''}
-        </section>
+          ${inst.admission_info_bn && !admissionIsGeneric ? formatText(inst.admission_info_bn) : ''}
+          ${admissionIsGeneric ? `<p>${esc(inst.name_bn)}-এ ভর্তি হয় সরকারি মাধ্যমিক বিদ্যালয় ভর্তি নীতিমালা অনুযায়ী। আবেদনের ধাপ, যোগ্যতা ও লটারির সাধারণ নিয়ম একসঙ্গে দেওয়া আছে: <a href="${ADMISSION_GUIDE.url}">${esc(ADMISSION_GUIDE.title)} →</a></p>` : ''}
+          ${inst.official_admission_url ? `<p><a href="${esc(formatExternalUrl(inst.official_admission_url))}" target="_blank" rel="noopener noreferrer">অফিশিয়াল ভর্তি পোর্টাল দেখুন ↗</a></p>` : ''}
+        </section>` : ''}
 
         <!-- E. RESULTS AND PERFORMANCE -->
-        ${hideResults ? '' : `<section id="results" class="prof-sec">
+        ${!hasResultsBlock ? '' : `<section id="results" class="prof-sec">
           <h2>বোর্ড পরীক্ষার ফলাফল ও পরিসংখ্যান (Results & Performance)</h2>
           ${results.length ? `
             <p style="font-size:14px;color:#475569">পাসের হার = (উত্তীর্ণ শিক্ষার্থী ÷ পরীক্ষায় অংশগ্রহণকারী শিক্ষার্থী) × ১০০ এবং জিপিএ-৫ হার = (জিপিএ-৫ প্রাপ্ত শিক্ষার্থী ÷ অংশগ্রহণকারী শিক্ষার্থী) × ১০০ সূত্র অনুযায়ী হিসাবকৃত।</p>
@@ -984,7 +1065,7 @@ async function handleInstitutionProfile(req, env, slug) {
               </table>
             </div>
             <p style="font-size:13px;color:#64748b;margin-top:8px">সূত্র: ${esc(results[0].source_name)} (${results[0].verification_status === 'verified' ? 'যাচাইকৃত' : 'অযাচাইকৃত'})</p>
-          ` : `<div class="box"><p>এই প্রতিষ্ঠানের বিগত বছরের বোর্ড ফলাফল এখনো যাচাইকৃত ডাটাবেসে যুক্ত করা হয়নি। কোনো অনুমানভিত্তিক ফলাফল bdresult.me-তে প্রকাশ করা হয় না।</p></div>`}
+          ` : ''}
         </section>`}
 
         <!-- F. LOCATION AND CONTACT -->
@@ -1017,8 +1098,8 @@ async function handleInstitutionProfile(req, env, slug) {
 
         <!-- H. REVIEWS AND EDITORIAL ANALYSIS (Strictly Separated + Public Review Submission) -->
         <section id="reviews" class="prof-sec">
-          <h2>সম্পাদকীয় বিশ্লেষণ ও রিভিউ (Editorial Analysis & Reviews)</h2>
-          <p style="font-size:13px;color:#475569;margin-bottom:12px"><strong>স্বচ্ছতা নীতিমালা:</strong> ১. অফিশিয়াল যাচাইকৃত তথ্য, ২. bdresult সম্পাদনা পর্ষদের প্রমাণভিত্তিক বিশ্লেষণ এবং ৩. শিক্ষার্থী/অভিভাবকদের ব্যক্তিগত মতামত সম্পূর্ণ আলাদাভাবে চিহ্নিত করা হয়েছে।</p>
+          <h2>${hasEditorial ? 'সম্পাদকীয় বিশ্লেষণ ও রিভিউ (Editorial Analysis & Reviews)' : 'শিক্ষার্থী ও অভিভাবকদের মতামত'}</h2>
+          ${hasEditorial ? `<p style="font-size:13px;color:#475569;margin-bottom:12px"><strong>স্বচ্ছতা নীতিমালা:</strong> ১. অফিশিয়াল যাচাইকৃত তথ্য, ২. bdresult সম্পাদনা পর্ষদের প্রমাণভিত্তিক বিশ্লেষণ এবং ৩. শিক্ষার্থী/অভিভাবকদের ব্যক্তিগত মতামত সম্পূর্ণ আলাদাভাবে চিহ্নিত করা হয়েছে।</p>` : ''}
 
           ${editorialReviews.length ? editorialReviews.map(rev => {
             const strengths = parseJsonSafe(rev.strengths_json);
@@ -1035,20 +1116,20 @@ async function handleInstitutionProfile(req, env, slug) {
                 ${rev.overall_assessment_bn ? (isRichHtml(rev.overall_assessment_bn) ? `<p><strong>সার্বিক মূল্যায়ন:</strong></p>${sanitizeRich(rev.overall_assessment_bn)}` : `<p><strong>সার্বিক মূল্যায়ন:</strong> ${esc(rev.overall_assessment_bn)}</p>`) : ''}
               </div>
             `;
-          }).join('') : `<p>এই প্রতিষ্ঠানের বিস্তারিত সম্পাদকীয় বিশ্লেষণ এখনো প্রকাশিত হয়নি।</p>`}
+          }).join('') : ''}
 
           ${facilities.length ? `
             <h3>যাচাইকৃত সুযোগ-সুবিধা</h3>
             <ul>${facilities.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
           ` : ''}
 
-          <h3>শিক্ষার্থী ও অভিভাবকদের মতামত (User-Submitted Feedback)</h3>
+          ${hasEditorial || userReviews.length ? `<h3>${hasEditorial ? 'শিক্ষার্থী ও অভিভাবকদের মতামত (User-Submitted Feedback)' : 'প্রকাশিত মতামত'}</h3>` : ''}
           ${userReviews.length ? userReviews.map(ur => `
             <div class="rev-box" style="background:#fff">
               <span class="badge badge-unverified">পাঠকের মতামত (${esc(ur.author_role || 'সাধারণ')}) — ${esc(ur.author_name)}</span>
               <p style="margin:8px 0 0">${esc(ur.overall_assessment_bn)}</p>
             </div>
-          `).join('') : `<p style="font-size:14px;color:#64748b">এখনো কোনো পাঠকের মতামত প্রকাশিত হয়নি।</p>`}
+          `).join('') : ''}
 
           <details style="margin-top:12px;border:1px solid #cbd5e1;border-radius:8px;padding:12px;background:#fff">
             <summary style="cursor:pointer;font-weight:700;color:var(--g)">+ শিক্ষার্থী বা অভিভাবক হিসেবে আপনার অভিজ্ঞতা জমা দিন (মডারেশন সাপেক্ষে)</summary>
@@ -1066,13 +1147,12 @@ async function handleInstitutionProfile(req, env, slug) {
         <section id="transparency" class="prof-sec">
           <h2>তথ্যসূত্র, যাচাইকরণ ইতিহাস ও তথ্য সংশোধন (Transparency & Corrections)</h2>
           <div class="src-box">
-            <p style="margin:0 0 8px"><strong>সর্বশেষ তথ্য যাচাইয়ের তারিখ:</strong> ${esc(inst.last_verified_at ? inst.last_verified_at.slice(0, 10) : 'প্রক্রিয়াধীন')}</p>
-            <strong>ব্যবহৃত অফিশিয়াল তথ্যসূত্রসমূহ:</strong>
-            ${sources.length ? `
+            ${inst.last_verified_at ? `<p style="margin:0 0 8px"><strong>সর্বশেষ তথ্য যাচাইয়ের তারিখ:</strong> ${esc(inst.last_verified_at.slice(0, 10))}</p>` : ''}
+            ${sources.length ? `<strong>ব্যবহৃত অফিশিয়াল তথ্যসূত্রসমূহ:</strong>
               <ul style="margin:6px 0 0">
                 ${sources.map(s => `<li><strong>${esc(s.source_name)}</strong> (${esc(s.covered_fields || 'সাধারণ তথ্য')}) — সংগৃহীত: ${esc(s.accessed_date)} ${s.source_url ? `<a href="${esc(formatExternalUrl(s.source_url))}" target="_blank" rel="noopener nofollow">[লিংক]</a>` : ''}</li>`).join('')}
               </ul>
-            ` : `<p style="margin:4px 0 0">ব্যানবেইস (BANBEIS) ও সংশ্লিষ্ট শিক্ষা বোর্ডের পাবলিক ডিরেক্টরি।</p>`}
+            ` : `<p style="margin:0">এই পাতার কোনো তথ্য ভুল বা পুরোনো মনে হলে নিচের ফর্মে সংশোধনের অনুরোধ পাঠান।</p>`}
             ${verifLogs.length ? `
               <p style="margin:10px 0 4px"><strong>ডাটা পরিবর্তন ও ভেরিফিকেশন লগ (Change History):</strong></p>
               <ul style="margin:0;font-size:13px">
@@ -1236,7 +1316,7 @@ async function handleDynamicDatabasePost(env, slug) {
       image: post.featured_image ? [post.featured_image.startsWith('http') ? post.featured_image : SITE_URL + post.featured_image] : undefined,
       datePublished: post.published_at || post.created_at,
       dateModified: post.updated_at || post.created_at,
-      author: { '@type': 'Organization', name: post.author_name || SITE_NAME },
+      author: { '@type': 'Organization', name: post.author_name || 'bdresult.me Editorial Desk', url: SITE_URL + '/author/editorial-desk/' },
       publisher: { '@type': 'Organization', name: SITE_NAME },
       mainEntityOfPage: SITE_URL + urlPath
     }
@@ -1246,7 +1326,7 @@ async function handleDynamicDatabasePost(env, slug) {
     <div class="grid">
       <article class="post">
         <h1>${esc(post.title_bn)}</h1>
-        <p class="meta">প্রকাশিত: ${esc((post.published_at || post.created_at || '').slice(0, 10))} · লেখক: ${esc(post.author_name || 'bdresult ডেস্ক')}</p>
+        <p class="meta">লেখক: <a href="/author/editorial-desk/" rel="author">${esc(post.author_name || 'bdresult.me Editorial Desk')}</a> · প্রকাশিত: ${esc((post.published_at || post.created_at || '').slice(0, 10))}${post.updated_at && String(post.updated_at).slice(0, 10) !== String(post.published_at || post.created_at || '').slice(0, 10) ? ` · হালনাগাদ: ${esc(String(post.updated_at).slice(0, 10))}` : ''}</p>
         ${post.featured_image ? `<img src="${esc(post.featured_image)}" alt="${esc(post.featured_image_alt || post.title_bn)}" width="800" height="450">` : ''}
         <div>${renderPostBody(post.content_html || post.content_markdown)}</div>
         ${(relRes.results || []).length ? `
@@ -1305,14 +1385,9 @@ async function handleInstitutionSitemap(env, url) {
   }
 
   if (page === 1) {
-    const [distRes, upzRes, dbPostsRes] = await Promise.all([
-      env.DB.prepare(`SELECT DISTINCT d.slug FROM districts d JOIN institutions i ON i.district_id = d.id WHERE ${INDEXABLE_SQL}`).all(),
-      env.DB.prepare(`SELECT DISTINCT u.slug FROM upazilas u JOIN institutions i ON i.upazila_id = u.id WHERE ${INDEXABLE_SQL}`).all(),
-      env.DB.prepare(`SELECT slug, updated_at FROM posts WHERE status = 'published' AND is_legacy_markdown = 0`).all()
-    ]);
+    // District & upazila pages are noindex (thin lists), so they are not in the sitemap.
+    const dbPostsRes = await env.DB.prepare(`SELECT slug, updated_at FROM posts WHERE status = 'published' AND is_legacy_markdown = 0`).all();
     urls.push(`<url><loc>${SITE_URL}/results/compare/</loc></url>`);
-    for (const d of (distRes.results || [])) urls.push(`<url><loc>${SITE_URL}/districts/${esc(d.slug)}/</loc></url>`);
-    for (const u of (upzRes.results || [])) urls.push(`<url><loc>${SITE_URL}/upazilas/${esc(u.slug)}/</loc></url>`);
     for (const p of (dbPostsRes.results || [])) {
       const lastmod = String(p.updated_at || '').slice(0, 10);
       urls.push(`<url><loc>${SITE_URL}/${esc(p.slug)}/</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`);
@@ -1320,7 +1395,7 @@ async function handleInstitutionSitemap(env, url) {
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`;
-  return new Response(xml, { headers });
+  return await filterSitemap(new Response(xml, { headers }), env);
 }
 
 // ============================================================================
@@ -2060,6 +2135,73 @@ async function handleAdminApi(req, env, path) {
     });
   }
 
+  // MODULE 17b: Index / Noindex control for EVERY page (static pages, posts, calendar, institutions, locations)
+  if (path === '/api/admin/seo-index' && req.method === 'GET') {
+    await ensureExtraTables(env);
+    let staticPages = [];
+    try {
+      const r = await env.ASSETS.fetch(new Request(SITE_URL + '/seo-pages.json'));
+      if (r.ok) staticPages = (await r.json()).map((x) => ({ path: x.path, title: x.title, group: x.path.startsWith('/admission-calendar/') ? 'ভর্তি ক্যালেন্ডার' : x.path.startsWith('/category/') ? 'ক্যাটাগরি' : 'পেজ ও পোস্ট', default_noindex: !!x.noindex }));
+    } catch (e) { /* build file missing */ }
+    const [instRes, distRes, upzRes, dbPostRes, ovrRes] = await Promise.all([
+      env.DB.prepare(`SELECT i.*, t.slug AS type_slug FROM institutions i JOIN institution_types t ON i.institution_type_id = t.id WHERE i.is_published = 1 ORDER BY i.name_en`).all(),
+      env.DB.prepare(`SELECT slug, name_bn FROM districts ORDER BY name_en`).all(),
+      env.DB.prepare(`SELECT slug, name_bn FROM upazilas ORDER BY name_en`).all(),
+      env.DB.prepare(`SELECT slug, title_bn FROM posts WHERE status = 'published' AND is_legacy_markdown = 0`).all(),
+      env.DB.prepare(`SELECT path, robots, note, updated_at FROM seo_index_overrides`).all()
+    ]);
+    const known = new Set(staticPages.map((x) => x.path));
+    const pages = [
+      ...staticPages,
+      ...(dbPostRes.results || []).filter((x) => !known.has(`/${x.slug}/`)).map((x) => ({ path: `/${x.slug}/`, title: x.title_bn, group: 'ডাটাবেস পোস্ট', default_noindex: false })),
+      ...(instRes.results || []).map((x) => ({ path: `/institution/${x.slug}/`, title: x.name_bn, group: 'প্রতিষ্ঠান প্রোফাইল', default_noindex: !isInstitutionIndexable(x) })),
+      ...(distRes.results || []).map((x) => ({ path: `/districts/${x.slug}/`, title: `${x.name_bn} জেলা`, group: 'জেলা পেজ', default_noindex: true })),
+      ...(upzRes.results || []).map((x) => ({ path: `/upazilas/${x.slug}/`, title: `${x.name_bn} উপজেলা`, group: 'উপজেলা পেজ', default_noindex: true }))
+    ];
+    const ovr = new Map((ovrRes.results || []).map((x) => [x.path, x]));
+    for (const pg of pages) { const o = ovr.get(pg.path); pg.override = o ? o.robots : ''; pg.note = o ? (o.note || '') : ''; }
+    // overrides for paths that are not in any list (e.g. typed manually) are still shown
+    for (const [k, o] of ovr) if (!pages.some((x) => x.path === k)) pages.push({ path: k, title: '(কাস্টম URL)', group: 'কাস্টম', default_noindex: false, override: o.robots, note: o.note || '' });
+    return jsonResponse({ pages });
+  }
+
+  if (path === '/api/admin/seo-index' && req.method === 'POST') {
+    await ensureExtraTables(env);
+    let b = null; try { b = await req.json(); } catch { b = null; }
+    const items = b && Array.isArray(b.items) ? b.items : (b ? [b] : []);
+    if (!items.length) return jsonResponse({ error: 'কোনো পেজ দেওয়া হয়নি।' }, 400);
+    const stmts = [];
+    for (const it of items.slice(0, 500)) {
+      const pth = normPath(it.path);
+      if (!pth || pth.startsWith('/admin/') || pth.startsWith('/api/')) continue;
+      const mode = String(it.mode || 'default');
+      if (mode === 'index' || mode === 'noindex') {
+        stmts.push(env.DB.prepare(`INSERT INTO seo_index_overrides (path, robots, note, updated_by_admin_id, updated_at) VALUES (?, ?, ?, ?, datetime('now')) ON CONFLICT(path) DO UPDATE SET robots = excluded.robots, note = excluded.note, updated_by_admin_id = excluded.updated_by_admin_id, updated_at = datetime('now')`).bind(pth, mode, String(it.note || '').slice(0, 200), admin.id));
+      } else {
+        stmts.push(env.DB.prepare(`DELETE FROM seo_index_overrides WHERE path = ?`).bind(pth));
+      }
+    }
+    if (stmts.length) await env.DB.batch(stmts);
+    SEO_OVR = null; // refresh this isolate's cache now (others refresh within 60 s)
+    await logAudit(env, admin.id, 'SEO_INDEX_SET', 'seo_index_overrides', '', items.slice(0, 50), ip);
+    return jsonResponse({ ok: true, changed: stmts.length });
+  }
+
+  // Contact form inbox
+  if (path === '/api/admin/contact-messages' && req.method === 'GET') {
+    await ensureExtraTables(env);
+    const r = await env.DB.prepare(`SELECT id, name, email, topic, page_url, message, status, created_at FROM contact_messages ORDER BY id DESC LIMIT 200`).all();
+    return jsonResponse({ messages: r.results || [] });
+  }
+  if (path === '/api/admin/contact-messages' && req.method === 'POST') {
+    await ensureExtraTables(env);
+    const b = await req.json();
+    const st = ['new', 'read', 'replied', 'spam'].includes(b.status) ? b.status : 'read';
+    if (b.delete) await env.DB.prepare(`DELETE FROM contact_messages WHERE id = ?`).bind(Number(b.id)).run();
+    else await env.DB.prepare(`UPDATE contact_messages SET status = ? WHERE id = ?`).bind(st, Number(b.id)).run();
+    return jsonResponse({ ok: true });
+  }
+
   // MODULE 19: Admin Users (super_admin only - enforced by isAdminRequestAllowed above)
   if (path === '/api/admin/users' && req.method === 'GET') {
     const rows = await env.DB.prepare(`SELECT id, github_username, display_name, role, is_active, created_at FROM admin_users ORDER BY id ASC`).all();
@@ -2137,12 +2279,62 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const path = url.pathname;
+
+    // Files (images, css, js, pdf, fonts...) go straight to static assets — no D1 work.
+    if (env.ASSETS && /\.(?:png|jpe?g|gif|webp|avif|svg|ico|css|js|mjs|map|pdf|woff2?|ttf|otf|txt|ics|json|webmanifest)$/i.test(path) && !path.startsWith('/api/')) {
+      return env.ASSETS.fetch(req);
+    }
     if (!path.startsWith('/api/')) await ensureSiteConfig(env);
 
+    // Moved and removed URLs
+    const slashPath = path.endsWith('/') ? path : path + '/';
+    if (REDIRECTS[slashPath]) return Response.redirect(SITE_URL + REDIRECTS[slashPath], 301);
+    if (GONE.includes(path) || GONE.includes(slashPath)) {
+      return new Response('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>410 — পেজটি সরিয়ে নেওয়া হয়েছে</title><p style="font-family:sans-serif">এই পেজটি স্থায়ীভাবে সরিয়ে নেওয়া হয়েছে। <a href="/">হোমে যান</a></p>', { status: 410, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
+    }
+
     try {
+      const res = await routeRequest(req, env, url, path);
+      return path.startsWith('/api/') ? res : await applyRobotsOverride(res, env, path);
+    } catch (err) {
+      console.error('Worker Error:', err);
+      if (path.startsWith('/api/')) return jsonResponse({ error: 'সার্ভার ত্রুটি: ' + err.message }, 500);
+      return new Response('Internal Server Error', { status: 500 });
+    }
+  }
+};
+
+async function routeRequest(req, env, url, path) {
+    {
       // 1. Dynamic Institution XML Sitemap
       if (path === '/sitemap-institutions.xml') {
         return await handleInstitutionSitemap(env, url);
+      }
+      // 1b. Static sitemaps from build.js, minus URLs set to noindex in Admin
+      if (path === '/sitemap-pages.xml' || path === '/sitemap-admission.xml') {
+        return await filterSitemap(await env.ASSETS.fetch(req), env);
+      }
+
+      // 1c. Public contact form (JSON from /assets/contact-form.js, or a plain HTML form POST)
+      if (path === '/api/contact' && req.method === 'POST') {
+        await ensureExtraTables(env);
+        const isJson = /json/i.test(req.headers.get('Content-Type') || '');
+        let b = {};
+        try { b = isJson ? await req.json() : Object.fromEntries((await req.formData()).entries()); } catch { b = {}; }
+        const back = (ok) => isJson ? null : Response.redirect(SITE_URL + '/contact/' + (ok ? '?sent=1' : '?error=1'), 303);
+        if (String(b.website || '').trim()) return back(true) || jsonResponse({ ok: true }); // honeypot: bots fill it
+        const name = String(b.name || '').trim(), email = String(b.email || '').trim(), message = String(b.message || '').trim();
+        if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          return back(false) || jsonResponse({ error: 'নাম, সঠিক ইমেইল ও বার্তা লিখুন।' }, 400);
+        }
+        const ipHash = await hashIp(req.headers.get('CF-Connecting-IP'));
+        if (await isRateLimited(env, ipHash, 'contact_messages', 5)) {
+          return back(false) || jsonResponse({ error: 'এক ঘণ্টায় সর্বোচ্চ ৫টি বার্তা পাঠানো যায়। পরে চেষ্টা করুন বা contact@bdresult.me-তে ইমেইল করুন।' }, 429);
+        }
+        const topic = ['general', 'correction', 'copyright', 'ads'].includes(b.topic) ? b.topic : 'general';
+        await env.DB.prepare(`INSERT INTO contact_messages (name, email, topic, page_url, message, ip_hash) VALUES (?, ?, ?, ?, ?, ?)`)
+          .bind(name.slice(0, 100), email.slice(0, 120), topic, String(b.page_url || '').slice(0, 300), message.slice(0, 3000), ipHash).run();
+        return back(true) || jsonResponse({ ok: true });
       }
 
       // 2. Public Correction Submission API (with Rate Limit)
@@ -2248,17 +2440,11 @@ export default {
         if (dbPostRes) return dbPostRes;
       }
 
-      // Return 404 page from static build
+      // Return 404 page from static build — with a real 404 status (not a soft 404)
       if (env.ASSETS) {
-        return await env.ASSETS.fetch(new Request(SITE_URL + '/404.html'));
+        const nf = await env.ASSETS.fetch(new Request(SITE_URL + '/404.html'));
+        return new Response(nf.body, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
       }
       return new Response('404 Not Found', { status: 404 });
-    } catch (err) {
-      console.error('Worker Error:', err);
-      if (new URL(req.url).pathname.startsWith('/api/')) {
-        return jsonResponse({ error: 'সার্ভার ত্রুটি: ' + err.message }, 500);
-      }
-      return new Response('Internal Server Error: ' + err.message, { status: 500 });
     }
-  }
-};
+}

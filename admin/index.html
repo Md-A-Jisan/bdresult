@@ -122,12 +122,13 @@
     <button class="nav-btn" onclick="showTab('m15',this)">15. Correction Requests</button>
     <div class="nav-grp">মিডিয়া, এসইও ও সিস্টেম</div>
     <button class="nav-btn" onclick="showTab('m16',this)">16. Media Library</button>
-    <button class="nav-btn" onclick="showTab('m17',this)">17. SEO Management</button>
+    <button class="nav-btn" onclick="showTab('m17',this)">17. SEO: Index / Noindex Control</button>
     <button class="nav-btn" onclick="showTab('m18',this)">18. Sitemap Management</button>
     <button class="nav-btn" onclick="showTab('m19',this)">19. Admin Users and Roles</button>
     <button class="nav-btn" onclick="showTab('m20',this)">20. Activity Logs</button>
     <button class="nav-btn" onclick="showTab('m21',this)">21. System Settings</button>
     <button class="nav-btn" onclick="window.open('/admin/cms.html#/collections/admission','_blank')">22. Admission Calendar (GitHub) ↗</button>
+    <button class="nav-btn" onclick="showTab('m23',this)">23. যোগাযোগ বার্তা (Contact Inbox)</button>
   </aside>
 
   <main>
@@ -474,11 +475,29 @@
         </div>
       </section>
 
-      <!-- 17. SEO MANAGEMENT -->
+      <!-- 17. SEO: INDEX / NOINDEX CONTROL FOR EVERY PAGE -->
       <section id="tab-m17" class="tab-pane hidden">
         <div class="panel">
-          <h2>Technical SEO & Indexing Quality Guard</h2>
-          <p>যেসব প্রতিষ্ঠানের তথ্য ৫০%-এর কম বা অযাচাইকৃত, সেগুলো স্বয়ংক্রিয়ভাবে <code>noindex</code> অবস্থায় রাখা হয়েছে যাতে গুগল পেনাল্টি না হয়।</p>
+          <h2>Index / Noindex Control — সাইটের প্রতিটি পেজ</h2>
+          <p style="font-size:14px">প্রতিটি পেজের পাশে <strong>ডিফল্ট</strong> অবস্থা দেখানো আছে (সাইট নিজে যা ঠিক করে)। চাইলে যেকোনো পেজ <strong>Index</strong> বা <strong>Noindex</strong> জোর করে সেট করতে পারেন — সেভ করার ১ মিনিটের মধ্যে পেজের <code>robots</code> ট্যাগ বদলে যাবে এবং noindex পেজ সাইটম্যাপ থেকে বাদ যাবে। "ডিফল্ট" বেছে নিলে আবার সাইটের নিজস্ব নিয়মে ফিরে যাবে।</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+            <input id="seoQ" placeholder="URL বা শিরোনাম দিয়ে খুঁজুন..." oninput="renderSeoIndex()" style="max-width:280px">
+            <select id="seoGroup" onchange="renderSeoIndex()" style="max-width:200px"><option value="">সব ধরনের পেজ</option></select>
+            <select id="seoState" onchange="renderSeoIndex()" style="max-width:200px">
+              <option value="">সব অবস্থা</option><option value="index">এখন Index</option><option value="noindex">এখন Noindex</option><option value="override">শুধু ম্যানুয়ালি সেট করা</option>
+            </select>
+            <span id="seoCount" style="align-self:center;font-size:13px;color:#475569"></span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px">
+            <input id="seoNewPath" placeholder="/যেকোনো-পেজ/ (তালিকায় না থাকলে)" style="max-width:280px">
+            <select id="seoNewMode" style="max-width:140px"><option value="noindex">Noindex</option><option value="index">Index</option></select>
+            <button class="btn btn-sec" onclick="addSeoPath()">URL যোগ করুন</button>
+          </div>
+          <div style="overflow-x:auto"><table><thead><tr><th>পেজ</th><th>ধরন</th><th>ডিফল্ট</th><th>এখন</th><th>সেটিং</th></tr></thead><tbody id="tbl-seo-index"></tbody></table></div>
+        </div>
+        <div class="panel">
+          <h2>Indexing Quality Guard (প্রতিষ্ঠান)</h2>
+          <p>যেসব প্রতিষ্ঠানের তথ্য ৫০%-এর কম বা অযাচাইকৃত, সেগুলো ডিফল্টভাবে <code>noindex</code>।</p>
           <table><thead><tr><th>ID</th><th>প্রতিষ্ঠান</th><th>Completeness Score</th><th>Verification</th><th>Indexing Status</th></tr></thead><tbody id="tbl-seo-audit"></tbody></table>
         </div>
       </section>
@@ -515,6 +534,15 @@
         <div class="panel">
           <h2>Complete Admin Activity & Security Audit Logs</h2>
           <table><thead><tr><th>সময়</th><th>অ্যাডমিন ID</th><th>অ্যাকশন</th><th>মডিউল</th><th>রেকর্ড ID</th><th>পরিবর্তন (JSON)</th></tr></thead><tbody id="tbl-all-logs"></tbody></table>
+        </div>
+      </section>
+
+      <!-- 23. CONTACT INBOX -->
+      <section id="tab-m23" class="tab-pane hidden">
+        <div class="panel">
+          <h2>যোগাযোগ বার্তা (/contact/ ফর্ম থেকে)</h2>
+          <p style="font-size:14px">সর্বশেষ ২০০টি বার্তা। উত্তর দিতে ইমেইলে ক্লিক করুন।</p>
+          <div style="overflow-x:auto"><table><thead><tr><th>সময়</th><th>নাম / ইমেইল</th><th>বিষয়</th><th>বার্তা</th><th>অবস্থা</th><th></th></tr></thead><tbody id="tbl-contact"></tbody></table></div>
         </div>
       </section>
 
@@ -1120,7 +1148,7 @@
 
     // Must match the permissions in src/worker.js (the server enforces them; this only hides menus)
     const ROLE_TABS = {
-      editor: ['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11','m12','m13','m14','m15','m16','m17','m18'],
+      editor: ['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11','m12','m13','m14','m15','m16','m17','m18','m23'],
       verifier: ['m1','m2','m9','m14','m15','m17'],
       contributor: ['m1','m2','m10','m16']
     };
@@ -1154,7 +1182,8 @@
       if (id === 'm14') loadVerificationQueue();
       if (id === 'm15') loadCorrections();
       if (id === 'm16') loadMedia();
-      if (id === 'm17') loadSeoAudit();
+      if (id === 'm17') { loadSeoIndex(); loadSeoAudit(); }
+      if (id === 'm23') loadContactMessages();
       if (id === 'm19') loadUsers();
     }
 
@@ -1700,6 +1729,74 @@
         <tr><td>#${i.id}</td><td><a href="/institution/${i.slug}/" target="_blank">${i.name_bn}</a></td><td>${i.completeness_score}%</td><td>${i.verification_status}</td><td><span class="pill pill-warn">Protected (noindex)</span></td></tr>
       `).join('');
     }
+
+    // ---- Index / Noindex control ----
+    let SEO_PAGES = [];
+    async function loadSeoIndex() {
+      const tb = document.getElementById('tbl-seo-index');
+      tb.innerHTML = '<tr><td colspan="5">লোড হচ্ছে...</td></tr>';
+      try {
+        const d = await api('/api/admin/seo-index');
+        SEO_PAGES = d.pages || [];
+        const g = document.getElementById('seoGroup'), cur = g.value;
+        const groups = [...new Set(SEO_PAGES.map(p => p.group))];
+        g.innerHTML = '<option value="">সব ধরনের পেজ</option>' + groups.map(x => `<option ${x === cur ? 'selected' : ''}>${adminEsc(x)}</option>`).join('');
+        renderSeoIndex();
+      } catch (e) { tb.innerHTML = `<tr><td colspan="5">ত্রুটি: ${adminEsc(e.message)}</td></tr>`; }
+    }
+    function seoEffective(p) { return p.override ? p.override === 'noindex' : p.default_noindex; }
+    function renderSeoIndex() {
+      const q = (document.getElementById('seoQ').value || '').toLowerCase();
+      const g = document.getElementById('seoGroup').value, st = document.getElementById('seoState').value;
+      const rows = SEO_PAGES.filter(p => (!g || p.group === g)
+        && (!q || p.path.toLowerCase().includes(q) || String(p.title || '').toLowerCase().includes(q))
+        && (!st || (st === 'override' ? !!p.override : (st === 'noindex') === seoEffective(p))));
+      document.getElementById('seoCount').textContent = rows.length + ' / ' + SEO_PAGES.length + ' টি পেজ';
+      document.getElementById('tbl-seo-index').innerHTML = rows.slice(0, 600).map(p => {
+        const i = SEO_PAGES.indexOf(p), eff = seoEffective(p);
+        return `<tr><td><a href="${adminEsc(p.path)}" target="_blank">${adminEsc(p.title || p.path)}</a><br><small style="color:#64748b">${adminEsc(p.path)}</small></td>
+          <td>${adminEsc(p.group)}</td>
+          <td>${p.default_noindex ? '<span class="pill pill-warn">noindex</span>' : '<span class="pill">index</span>'}</td>
+          <td><strong style="color:${eff ? '#b45309' : '#166534'}">${eff ? 'Noindex' : 'Index'}</strong>${p.override ? ' <small>(ম্যানুয়াল)</small>' : ''}</td>
+          <td><select onchange="setSeoMode(${i}, this.value)" style="min-width:120px">
+            <option value="default" ${!p.override ? 'selected' : ''}>ডিফল্ট</option>
+            <option value="index" ${p.override === 'index' ? 'selected' : ''}>Index</option>
+            <option value="noindex" ${p.override === 'noindex' ? 'selected' : ''}>Noindex</option>
+          </select></td></tr>`;
+      }).join('') || '<tr><td colspan="5">কোনো পেজ পাওয়া যায়নি।</td></tr>';
+    }
+    async function setSeoMode(i, mode) {
+      const p = SEO_PAGES[i];
+      try {
+        await api('/api/admin/seo-index', 'POST', { path: p.path, mode });
+        p.override = mode === 'default' ? '' : mode;
+        renderSeoIndex();
+      } catch (e) { alert('সেভ হয়নি: ' + e.message); renderSeoIndex(); }
+    }
+    async function addSeoPath() {
+      const path = document.getElementById('seoNewPath').value.trim();
+      if (!path) return;
+      try { await api('/api/admin/seo-index', 'POST', { path, mode: document.getElementById('seoNewMode').value }); document.getElementById('seoNewPath').value = ''; loadSeoIndex(); }
+      catch (e) { alert('সেভ হয়নি: ' + e.message); }
+    }
+
+    // ---- Contact inbox ----
+    async function loadContactMessages() {
+      const tb = document.getElementById('tbl-contact');
+      try {
+        const d = await api('/api/admin/contact-messages');
+        const T = { general: 'সাধারণ', correction: 'সংশোধন', copyright: 'কপিরাইট', ads: 'বিজ্ঞাপন' };
+        tb.innerHTML = (d.messages || []).map(m => `<tr style="${m.status === 'new' ? 'font-weight:600' : ''}">
+          <td>${adminEsc(String(m.created_at || '').slice(0, 16))}</td>
+          <td>${adminEsc(m.name)}<br><a href="mailto:${adminEsc(m.email)}">${adminEsc(m.email)}</a></td>
+          <td>${adminEsc(T[m.topic] || m.topic)}${m.page_url ? `<br><a href="${adminEsc(m.page_url)}" target="_blank" rel="noopener">পেজ ↗</a>` : ''}</td>
+          <td style="white-space:pre-wrap;max-width:420px">${adminEsc(m.message)}</td>
+          <td><select onchange="setContactStatus(${m.id}, this.value)">${['new', 'read', 'replied', 'spam'].map(x => `<option ${x === m.status ? 'selected' : ''}>${x}</option>`).join('')}</select></td>
+          <td><button class="btn btn-danger" onclick="deleteContact(${m.id})">মুছুন</button></td></tr>`).join('') || '<tr><td colspan="6">কোনো বার্তা নেই।</td></tr>';
+      } catch (e) { tb.innerHTML = `<tr><td colspan="6">ত্রুটি: ${adminEsc(e.message)}</td></tr>`; }
+    }
+    async function setContactStatus(id, status) { try { await api('/api/admin/contact-messages', 'POST', { id, status }); } catch (e) { alert(e.message); } }
+    async function deleteContact(id) { if (!confirm('বার্তাটি মুছে ফেলবেন?')) return; try { await api('/api/admin/contact-messages', 'POST', { id, delete: true }); loadContactMessages(); } catch (e) { alert(e.message); } }
 
     let ADMIN_USERS = [];
     function adminEsc(v) {
