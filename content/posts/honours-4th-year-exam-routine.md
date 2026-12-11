@@ -2,7 +2,7 @@
 title: অনার্স ৪র্থ বর্ষের রুটিন ২০২৫ প্রকাশ, পরীক্ষা শুরু ১০ জানুয়ারি
 slug: honours-4th-year-exam-routine
 date: 2026-12-11T10:46:40.472Z
-updated: 2026-12-11T11:23:30.401Z
+updated: 2026-12-11T11:40:27.011Z
 category: notice
 description: অনার্স চতুর্থ বর্ষের ২০২৫ সালের পরীক্ষার রুটিন, বিষয় কোড অনুযায়ী
   তারিখ, ফরম পূরণের শেষ সময় ও পাস নম্বর এক জায়গায় দেখুন।
@@ -40,7 +40,6 @@ draft: false
 </table>
 </div>
 
-<img src="https://bdresult.me/uploads/notice_5611_pub_date_11122026_page-0001.webp" alt="অনার্স ৪র্থ বর্ষ পরীক্ষার রুটিন ২০২৫" style="max-width:100%;height:auto;">
 
 <p style="text-align:center;margin:24px 0;">
   <a href="https://www.nu.ac.bd/uploads/notices/notice_5611_pub_date_11122026.PDF" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0b6b4f;color:#ffffff;font-weight:700;font-size:18px;line-height:1.4;padding:12px 28px;border-radius:10px;text-decoration:none;">
