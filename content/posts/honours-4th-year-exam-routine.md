@@ -40,7 +40,7 @@ draft: false
 </table>
 </div>
 
-![অনার্স ৪র্থ বর্ষ পরীক্ষার রুটিন ২০২৫](/uploads/notice_5611_pub_date_11122026_page-0001.webp)
+<img src="/uploads/notice_5611_pub_date_11122026_page-0001.webp" alt="অনার্স ৪র্থ বর্ষ পরীক্ষার রুটিন ২০২৫" width="1200" height="630" style="max-width:100%;height:auto;">
 
 <p style="text-align:center;margin:24px 0;">
   <a href="https://www.nu.ac.bd/uploads/notices/notice_5611_pub_date_11122026.PDF" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0b6b4f;color:#ffffff;font-weight:700;font-size:18px;line-height:1.4;padding:12px 28px;border-radius:10px;text-decoration:none;">
