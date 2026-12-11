@@ -4,6 +4,8 @@
 // Only real content is shown: empty sections are skipped, nothing says "coming soon".
 // ============================================================================
 module.exports = function ({ w, layout, esc, posts, activeCats, cat, U, S, ORG, ADM, fmt, sameAs }) {
+  // the homepage shows only indexable posts (noindex = thin/expired posts that are being improved)
+  posts = posts.filter((p) => !p.noindex);
   const TOOLS = [
     ['বোর্ড রেজাল্ট', '/board-result/', 'SSC, HSC, দাখিল ও আলিম রেজাল্ট এক পেজে'],
     ['SSC রেজাল্ট', '/ssc-result/', 'রোল ও রেজিস্ট্রেশন দিয়ে মার্কশিটসহ'],

@@ -8,7 +8,7 @@ description: রুয়েট ভর্তি বিজ্ঞপ্তি ২�
   2026-27-এর আবেদনের যোগ্যতা, আবেদন প্রক্রিয়া, ফি ও ভর্তি পরীক্ষার তারিখ জানুন
   এক পোস্টে।
 image: /uploads/ruet-admission-circular-2026-27.webp
-noindex: false
+noindex: true
 tags:
   - রুয়েট ভর্তি বিজ্ঞপ্তি ২০২৬-২৭
   - RUET Admission Circular 2026-27

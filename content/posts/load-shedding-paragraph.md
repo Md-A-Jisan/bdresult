@@ -9,7 +9,7 @@ description: Read the load shedding paragraph in 100, 150 and 250 words with
   tips for Class 6 to 10.
 image: /uploads/load-shedding-paragraph-for-class-6-10.webp
 image_alt: Load Shedding Paragraph for Class 6-10
-noindex: false
+noindex: true
 draft: false
 faq:
   - q: How many words should a load shedding paragraph have for Class 8?

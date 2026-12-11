@@ -8,7 +8,7 @@ description: অষ্টম শ্রেণির NCTB গণিত বই PDF 
   class 8 নিয়ে দরকারি কিছু কথা। ফ্রি ডাউনলোড করুন এক ক্লিকে।
 image: /uploads/class-8-math-book-pdf-bdresult.me-.webp
 image_alt: Class 8 math book PDF – অষ্টম শ্রেণির গণিত বই NCTB
-noindex: false
+noindex: true
 tags:
   - NCTB
   - class 8

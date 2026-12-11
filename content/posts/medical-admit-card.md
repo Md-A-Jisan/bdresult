@@ -8,7 +8,7 @@ description: মেডিকেল ভর্তি পরীক্ষার প�
   প্রিন্ট করবেন এবং পরীক্ষার দিন কী কী নেবেন, জেনে নিন।
 seo_title: "Medical Admit Card Download 2026-27: ১৪ ডিসেম্বর থেকে ডাউনলোড"
 image: /uploads/মেডিকেল-ভর্তি-পরীক্ষার-প্রবেশপত্র.webp
-noindex: false
+noindex: true
 tags:
   - মেডিকেল প্রবেশপত্র ২০২৬-২৭
   - MBBS admit card 2026-27

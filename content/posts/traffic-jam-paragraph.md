@@ -10,7 +10,7 @@ description: Read easy and exam-ready Traffic Jam paragraphs for Class 6, 7, 8,
   effects, solutions and writing tips.
 seo_title: ""
 image: /uploads/traffic-jam-paragraph-for-class-6-10.webp
-noindex: false
+noindex: true
 tags:
   - traffic jam paragraph for class 6
   - traffic jam paragraph for SSC

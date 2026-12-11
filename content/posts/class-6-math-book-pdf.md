@@ -8,7 +8,7 @@ description: ষষ্ঠ শ্রেণির NCTB গণিত বই PDF ড
   6 নিয়ে দরকারি কিছু কথা। ফ্রি ডাউনলোড করুন এক ক্লিকে।
 image: /uploads/class-6-math-book-pdf-bdresult.me-.webp
 image_alt: "Class 6: Class 6 math book PDF – ষষ্ঠ শ্রেণির গণিত বই NCTB"
-noindex: false
+noindex: true
 tags:
   - NCTB
   - class 6

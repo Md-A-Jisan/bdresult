@@ -7,7 +7,7 @@ category: admission
 description: চট্টগ্রাম বিশ্ববিদ্যালয়ের (চবি) ২০২৬-২৭ ভর্তি সার্কুলার প্রকাশিত।
   আবেদনের সময়, ফি, ইউনিটভিত্তিক পরীক্ষার তারিখ, কেন্দ্র ও সেকেন্ড টাইম এক নজরে।
 image: /uploads/cu-admission-banner.webp
-noindex: false
+noindex: true
 tags:
   - চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি ২০২৬-২৭
   - CU admission circular 2026-27

@@ -258,7 +258,16 @@ async function filterSitemap(res, env) {
 // Moved / removed URLs
 const REDIRECTS = {
   '/admission-calendar/bup-fbs-2/': '/admission-calendar/bup-fbs/',
-  '/category/syllabus/': '/category/books/'
+  '/category/syllabus/': '/category/books/',
+  '/category/routine/': '/category/notice/',
+  // merged into one DU admit card guide
+  '/du-a-unit-admit-card/': '/du-admit-card/',
+  '/du-b-c-unit-admit-card/': '/du-admit-card/',
+  '/du-iba-admit-card/': '/du-admit-card/',
+  // merged into one scholarship guide
+  '/sonali-bank-education-scholarship-2026/': '/bank-education-scholarship-2026/',
+  '/community-bank-student-scholarship-2026/': '/bank-education-scholarship-2026/',
+  '/akij-manowara-scholarship-du-2025-2026/': '/bank-education-scholarship-2026/'
 };
 const GONE = ['/emis/', '/emis/index.html'];
 
