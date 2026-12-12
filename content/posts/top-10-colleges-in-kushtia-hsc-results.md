@@ -60,7 +60,7 @@ faq:
 .kt small{color:#64748b}
 .kt td:first-child{white-space:nowrap}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Top 10 colleges in Kushtia district by five-year HSC results (2022–2026)", "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": 10, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "CollegeOrUniversity", "name": "Kushtia Government College", "identifier": "EIIN 117808", "address": {"@type": "PostalAddress", "addressLocality": "Kushtia Sadar", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "CollegeOrUniversity", "name": "Police Lines School and College", "identifier": "EIIN 117818", "address": {"@type": "PostalAddress", "addressLocality": "Kushtia Sadar", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "CollegeOrUniversity", "name": "Kushtia Govt. City College", "identifier": "EIIN 133478", "address": {"@type": "PostalAddress", "addressLocality": "Kushtia Sadar", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "CollegeOrUniversity", "name": "Kushtia Govt. Mohila College", "identifier": "EIIN 117810", "address": {"@type": "PostalAddress", "addressLocality": "Kushtia Sadar", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "CollegeOrUniversity", "name": "Sagarkhaly Ideal College", "identifier": "EIIN 117892", "address": {"@type": "PostalAddress", "addressLocality": "Mirpur", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "CollegeOrUniversity", "name": "Amla Govt. Degree College", "identifier": "EIIN 117897", "address": {"@type": "PostalAddress", "addressLocality": "Mirpur", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "CollegeOrUniversity", "name": "Dr. Mohammad Fazlul Haque Girls College", "identifier": "EIIN 117603", "address": {"@type": "PostalAddress", "addressLocality": "Daulatpur", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "CollegeOrUniversity", "name": "Kushtia City College", "identifier": "EIIN 117813", "address": {"@type": "PostalAddress", "addressLocality": "Kushtia Sadar", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "CollegeOrUniversity", "name": "Bheramara College", "identifier": "EIIN 117497", "address": {"@type": "PostalAddress", "addressLocality": "Bheramara", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 10, "item": {"@type": "CollegeOrUniversity", "name": "Khoksa College", "identifier": "EIIN 117652", "address": {"@type": "PostalAddress", "addressLocality": "Khoksa", "addressRegion": "Kushtia", "addressCountry": "BD"}}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Top 10 colleges in Kushtia district by five-year HSC results (2022–2026)", "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": 10, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "CollegeOrUniversity", "name": "Kushtia Government College", "identifier": "EIIN 117808", "address": {"@type": "PostalAddress", "addressLocality": "Kushtia Sadar", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "CollegeOrUniversity", "name": "Police Lines School and College", "identifier": "EIIN 117818", "address": {"@type": "PostalAddress", "addressLocality": "Kushtia Sadar", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "CollegeOrUniversity", "name": "Kushtia Govt. Central College", "identifier": "EIIN 133478", "address": {"@type": "PostalAddress", "addressLocality": "Kushtia Sadar", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "CollegeOrUniversity", "name": "Kushtia Govt. Mohila College", "identifier": "EIIN 117810", "address": {"@type": "PostalAddress", "addressLocality": "Kushtia Sadar", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "CollegeOrUniversity", "name": "Sagarkhaly Ideal College", "identifier": "EIIN 117892", "address": {"@type": "PostalAddress", "addressLocality": "Mirpur", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "CollegeOrUniversity", "name": "Amla Govt. Degree College", "identifier": "EIIN 117897", "address": {"@type": "PostalAddress", "addressLocality": "Mirpur", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "CollegeOrUniversity", "name": "Dr. Mohammad Fazlul Haque Girls College", "identifier": "EIIN 117603", "address": {"@type": "PostalAddress", "addressLocality": "Daulatpur", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "CollegeOrUniversity", "name": "Kushtia City College", "identifier": "EIIN 117813", "address": {"@type": "PostalAddress", "addressLocality": "Kushtia Sadar", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "CollegeOrUniversity", "name": "Bheramara College", "identifier": "EIIN 117497", "address": {"@type": "PostalAddress", "addressLocality": "Bheramara", "addressRegion": "Kushtia", "addressCountry": "BD"}}}, {"@type": "ListItem", "position": 10, "item": {"@type": "CollegeOrUniversity", "name": "Khoksa College", "identifier": "EIIN 117652", "address": {"@type": "PostalAddress", "addressLocality": "Khoksa", "addressRegion": "Kushtia", "addressCountry": "BD"}}}]}</script>
 <div class="kt">
 
 <p>Choosing a college after SSC is mostly a guessing game: relatives swear by one name, a coaching centre pushes another, and the official board results sit in PDFs nobody reads. To make it less of a guess, we took <strong>five years of HSC results (2022–2026) for the Kushtia colleges whose results we have collected</strong> and ranked them all the same way.</p>
@@ -68,8 +68,8 @@ faq:
 <div class="sum">
 <strong>The short answer</strong>
 <ul>
-<li><strong>Best HSC record in Kushtia (our data): Kushtia Government College</strong> — 92.7% five-year pass rate and 42.2% GPA-5 rate, from 6,067 candidates.</li>
-<li><strong>Runner-up:</strong> Police Lines School and College (90.7%), then Kushtia Govt. City College (83.6%) and Kushtia Govt. Mohila College (81.6%).</li>
+<li><strong>Best HSC record in Kushtia ( Our data ): Kushtia Government College</strong> — 92.7% five-year pass rate and 42.2% GPA-5 rate, from 6,067 candidates.</li>
+<li><strong>Runner-up:</strong> Police Lines School and College (90.7%), then Kushtia Govt. Central College (83.6%) and Kushtia Govt. Mohila College (81.6%).</li>
 <li><strong>Read this first:</strong> the ranking uses exam results only. It does not measure teaching, facilities or fees.</li>
 </ul>
 </div>
@@ -80,7 +80,7 @@ faq:
 <tbody>
 <tr><td><strong>1</strong></td><td><strong>Kushtia Government College</strong><br><small>Kushtia Sadar · EIIN 117808</small></td><td>6,067</td><td><div class="kbar"><span style="width:92.7%"></span></div>92.7%</td><td>42.2%</td><td>85.5%</td></tr>
 <tr><td><strong>2</strong></td><td><strong>Police Lines School and College</strong><br><small>Kushtia Sadar · EIIN 117818</small></td><td>2,053</td><td><div class="kbar"><span style="width:90.7%"></span></div>90.7%</td><td>9.1%</td><td>86.5%</td></tr>
-<tr><td><strong>3</strong></td><td><strong>Kushtia Govt. City College</strong><br><small>Kushtia Sadar · EIIN 133478</small></td><td>3,710</td><td><div class="kbar"><span style="width:83.6%"></span></div>83.6%</td><td>20.5%</td><td>69.3%</td></tr>
+<tr><td><strong>3</strong></td><td><strong>Kushtia Govt. Central College</strong><br><small>Kushtia Sadar · EIIN 133478</small></td><td>3,710</td><td><div class="kbar"><span style="width:83.6%"></span></div>83.6%</td><td>20.5%</td><td>69.3%</td></tr>
 <tr><td><strong>4</strong></td><td><strong>Kushtia Govt. Mohila College</strong><br><small>Kushtia Sadar · EIIN 117810</small></td><td>4,845</td><td><div class="kbar"><span style="width:81.6%"></span></div>81.6%</td><td>15.4%</td><td>64.8%</td></tr>
 <tr><td><strong>5</strong></td><td><strong>Sagarkhaly Ideal College</strong><br><small>Mirpur · EIIN 117892</small></td><td>759</td><td><div class="kbar"><span style="width:71.8%"></span></div>71.8%</td><td>6.2%</td><td>62.0%</td></tr>
 <tr><td><strong>6</strong></td><td><strong>Amla Govt. Degree College</strong><br><small>Mirpur · EIIN 117897</small></td><td>2,902</td><td><div class="kbar"><span style="width:70.1%"></span></div>70.1%</td><td>4.2%</td><td>54.2%</td></tr>
@@ -89,7 +89,7 @@ faq:
 <tr><td><strong>9</strong></td><td><strong>Bheramara College</strong><br><small>Bheramara · EIIN 117497</small></td><td>4,083</td><td><div class="kbar"><span style="width:64.1%"></span></div>64.1%</td><td>5.3%</td><td>53.6%</td></tr>
 <tr><td><strong>10</strong></td><td><strong>Khoksa College</strong><br><small>Khoksa · EIIN 117652</small></td><td>2,496</td><td><div class="kbar"><span style="width:63.7%"></span></div>63.7%</td><td>5.6%</td><td>51.2%</td></tr>
 </tbody></table></div>
-<p><small>Pass rate = total passed ÷ total appeared across 2022–2026. GPA-5 rate = GPA-5 results ÷ total appeared. Source: Jashore Board HSC results compiled by bdresult.me (see "Data and method" below). Only colleges whose results we have collected are ranked.</small></p>
+<p><small>Pass rate = total passed ÷ total appeared across 2022–2026. GPA-5 rate = GPA-5 results ÷ total appeared. Source: Jashore Board HSC results compiled by bdresult.me (see "Data and method" below).</small></p>
 
 <h2>How we ranked the colleges</h2>
 <p>Rankings are only useful if the rules are fair and visible, so here they are:</p>
@@ -109,7 +109,7 @@ faq:
 <h3>2. Police Lines School and College (Kushtia Sadar) — 90.7%</h3>
 <p>A non-government school and college with a steady intake of about 400 HSC candidates a year. It had the <strong>highest 2026 pass rate (86.5%) of any eligible college</strong> and the smallest decline of the top four. GPA-5 results are rare here (186 in five years, or 9.1%), so it is better known for consistent passing than top grades.</p>
 
-<h3>3. Kushtia Govt. City College (Kushtia Sadar) — 83.6%</h3>
+<h3>3. Kushtia Govt. Central College (Kushtia Sadar) — 83.6%</h3>
 <p>3,710 candidates over five years and a solid 20.5% GPA-5 rate, second only to Kushtia Government College. But its pass rate fell furthest of the top four, from 97.8% in 2022 to 69.3% in 2026, so its recent results are weaker than its five-year average suggests.</p>
 
 <h3>4. Kushtia Govt. Mohila College (Kushtia Sadar) — 81.6%</h3>
@@ -139,7 +139,7 @@ faq:
 <tbody>
 <tr><td>Kushtia Government College</td><td>99.3%</td><td>97.2%</td><td>92.5%</td><td>90.0%</td><td>85.5%</td></tr>
 <tr><td>Police Lines School and College</td><td>95.9%</td><td>93.3%</td><td>91.4%</td><td>86.5%</td><td>86.5%</td></tr>
-<tr><td>Kushtia Govt. City College</td><td>97.8%</td><td>93.6%</td><td>85.9%</td><td>75.9%</td><td>69.3%</td></tr>
+<tr><td>Kushtia Govt. Central College</td><td>97.8%</td><td>93.6%</td><td>85.9%</td><td>75.9%</td><td>69.3%</td></tr>
 <tr><td>Kushtia Govt. Mohila College</td><td>94.5%</td><td>95.1%</td><td>80.9%</td><td>75.1%</td><td>64.8%</td></tr>
 <tr><td>Sagarkhaly Ideal College</td><td>77.0%</td><td>93.0%</td><td>76.7%</td><td>48.6%</td><td>62.0%</td></tr>
 <tr><td>Amla Govt. Degree College</td><td>96.9%</td><td>76.7%</td><td>68.4%</td><td>59.9%</td><td>54.2%</td></tr>
@@ -175,7 +175,6 @@ faq:
 <ul>
 <li><strong>Exam:</strong> Higher Secondary Certificate (HSC), Jashore Education Board, 2022–2026.</li>
 <li><strong>Coverage:</strong> colleges in Kushtia district for which bdresult.me has collected results; 39 of them met the eligibility rule and are ranked.</li>
-<li><strong>Not covered:</strong> Kushtia colleges whose results we have not collected, and subject-wise or group-wise results.</li>
 <li><strong>Institution identity:</strong> each college is matched by EIIN (the official institution identification number); names and upazilas come from the public EIIN directory.</li>
 <li><strong>Last updated:</strong> 11 December 2026. We will refresh this page when new results are published.</li>
 </ul>
