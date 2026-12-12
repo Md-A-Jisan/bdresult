@@ -1,12 +1,15 @@
 ---
-title: "Top 10 Colleges in Kushtia District (2026): Ranked by Five-Year HSC Results, 2022–2026"
-slug: top-10-colleges-in-kushtia-hsc-results
-date: 2026-12-11T16:00:00.000+06:00
-updated: 2026-12-11T16:00:00.000+06:00
+title: "Top 10 Colleges in Kushtia District : Ranked by Five-Year HSC Results,
+  2022–2026"
+slug: top-10-colleges-in-kushtia
+date: 2026-12-12T18:15:55.671Z
+updated: 2026-12-12T18:15:54.853Z
 category: institution-review
-lang: en
+description: "Which are the best colleges in Kushtia? We ranked Kushtia district
+  colleges by five years of HSC results (2022–2026): pass rate, GPA-5 rate and
+  2026 results, with the method, data and limits explained."
 seo_title: "Top 10 Colleges in Kushtia (2026): Ranked by 5-Year HSC Results"
-description: "Which are the best colleges in Kushtia? We ranked Kushtia district colleges by five years of HSC results (2022–2026): pass rate, GPA-5 rate and 2026 results, with the method, data and limits explained."
+lang: en
 tags:
   - best college in Kushtia
   - top colleges in Kushtia
@@ -17,17 +20,31 @@ tags:
   - Kushtia college ranking
 faq:
   - q: Which is the best college in Kushtia?
-    a: "Judged only by HSC results, Kushtia Government College ranks first in our data: 92.7% of 6,067 candidates passed between 2022 and 2026, and 42.2% scored GPA-5. Results are one measure of quality, not the whole picture."
+    a: "Judged only by HSC results, Kushtia Government College ranks first in our
+      data: 92.7% of 6,067 candidates passed between 2022 and 2026, and 42.2%
+      scored GPA-5. Results are one measure of quality, not the whole picture."
   - q: Which college in Kushtia has the highest GPA-5 rate?
-    a: "Kushtia Government College, with 2,563 GPA-5 results out of 6,067 candidates over five years (42.2%). The next highest in the top 10 is Kushtia Govt. City College at 20.5%."
+    a: Kushtia Government College, with 2,563 GPA-5 results out of 6,067 candidates
+      over five years (42.2%). The next highest in the top 10 is Kushtia Govt.
+      City College at 20.5%.
   - q: Which college in Kushtia had the best HSC pass rate in 2026?
-    a: "Among colleges with at least 500 candidates over five years, Police Lines School and College had the highest 2026 pass rate (86.5%), followed by Kushtia Government College (85.5%)."
+    a: Among colleges with at least 500 candidates over five years, Police Lines
+      School and College had the highest 2026 pass rate (86.5%), followed by
+      Kushtia Government College (85.5%).
   - q: What is the best girls' college in Kushtia by HSC result?
-    a: "In our data, Kushtia Govt. Mohila College ranks highest among women's colleges with a five-year pass rate of 81.6% from 4,845 candidates. Dr. Mohammad Fazlul Haque Girls College in Daulatpur follows at 66.4%."
+    a: In our data, Kushtia Govt. Mohila College ranks highest among women's
+      colleges with a five-year pass rate of 81.6% from 4,845 candidates. Dr.
+      Mohammad Fazlul Haque Girls College in Daulatpur follows at 66.4%.
   - q: How did you rank the colleges?
-    a: "We ranked by the combined five-year HSC pass rate (total passed divided by total appeared, 2022–2026), using the GPA-5 rate to break ties. A college needed results for all five years and at least 500 candidates over the period."
+    a: We ranked by the combined five-year HSC pass rate (total passed divided by
+      total appeared, 2022–2026), using the GPA-5 rate to break ties. A college
+      needed results for all five years and at least 500 candidates over the
+      period.
   - q: Are all Kushtia colleges ranked?
-    a: "No. No. Only colleges whose HSC results we have collected are ranked, and of those 39 met the eligibility rule. Colleges not in our data are not ranked, so read this as a ranking of the colleges listed here, not of every college in the district."
+    a: No. No. Only colleges whose HSC results we have collected are ranked, and of
+      those 39 met the eligibility rule. Colleges not in our data are not
+      ranked, so read this as a ranking of the colleges listed here, not of
+      every college in the district.
 ---
 <style>
 .kt{line-height:1.8}
