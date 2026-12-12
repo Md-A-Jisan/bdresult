@@ -11,6 +11,7 @@ description: NotebookLM, Gamma, Perplexity, QuillBot ও Notion AI — শিক
   সাবধান থাকতে হয়।
 seo_title: "শিক্ষার্থীদের জন্য সেরা ৫টি AI টুল ২০২৬: পরীক্ষার প্রস্তুতি, নোট,
   অ্যাসাইনমেন্ট ও ভর্তির আবেদনে ব্যবহার"
+image: /uploads/top-5-ai-for-students.webp
 tags:
   - AI tools for students
   - NotebookLM
