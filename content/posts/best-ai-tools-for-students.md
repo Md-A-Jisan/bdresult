@@ -2,8 +2,8 @@
 title: "শিক্ষার্থীদের জন্য সেরা ৫টি AI টুল (২০২৬): পড়াশোনা, পরীক্ষার প্রস্তুতি
   ও অ্যাসাইনমেন্টে NotebookLM, Gamma, Perplexity, QuillBot ও Notion AI"
 slug: best-ai-tools-for-students
-date: 2026-12-11T14:00:00.000+06:00
-updated: 2026-12-12T06:15:06.580Z
+date: 2026-12-12T06:21:13.471Z
+updated: 2026-12-12T06:21:14.700Z
 category: study-tips
 description: NotebookLM, Gamma, Perplexity, QuillBot ও Notion AI — শিক্ষার্থীরা
   এগুলো দিয়ে পরীক্ষার প্রস্তুতি, নোট গোছানো, গবেষণা, ইংরেজি লেখা, ভর্তি-বৃত্তির
